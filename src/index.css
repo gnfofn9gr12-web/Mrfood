@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Cairo", sans-serif;
+  --color-brand-amber: #F5A61C;
+  --color-brand-amber-hover: #E0920D;
+  --color-brand-charcoal: #161618;
+  --color-brand-surface: #202024;
+  --color-brand-elevated: #28282E;
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: "Cairo", system-ui, -apple-system, sans-serif;
+    background-color: #161618;
+    color: #F5F5F7;
+    overflow-x: clip;
+  }
+
+  .font-latin {
+    font-family: "Outfit", "Cairo", sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle scrollbar for category bar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

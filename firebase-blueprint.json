@@ -1,0 +1,372 @@
+{
+  "entities": {
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Public restaurant profile, contact info, social media links, working hours schedule, and delivery zones managed by the admin.",
+      "type": "object",
+      "properties": {
+        "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Arabic restaurant display name"
+        },
+        "nameEn": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "English restaurant display name"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Short brand slogan"
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Editable hero highlight headline under restaurant name"
+        },
+        "heroDescription": {
+          "type": "string",
+          "maxLength": 360,
+          "description": "Editable hero introductory paragraph"
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Physical branch address"
+        },
+        "workingHours": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Daily opening hours text"
+        },
+        "openHour": {
+          "type": "number",
+          "description": "Opening hour in 24h format (0-23)"
+        },
+        "closeHour": {
+          "type": "number",
+          "description": "Closing hour in 24h format (0-23); supports overnight closing after midnight"
+        },
+        "deliveryZones": {
+          "type": "array",
+          "description": "Bounded list (0-12) of { id, nameAr, fee, estimatedMinutes } delivery zones"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s]{0,30}$",
+          "description": "Restaurant contact phone number"
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9+\\-\\s]{0,30}$",
+          "description": "WhatsApp ordering number"
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional Facebook page URL"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional Instagram profile URL"
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional TikTok profile URL"
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional Google Maps branch directions URL"
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional hero showcase image URL or bundled asset path"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest update"
+        }
+      },
+      "required": [
+        "nameAr",
+        "nameEn",
+        "tagline",
+        "heroSubtitle",
+        "heroDescription",
+        "address",
+        "workingHours",
+        "phone",
+        "whatsapp",
+        "facebookUrl",
+        "instagramUrl",
+        "tiktokUrl",
+        "updatedAt"
+      ]
+    },
+    "MenuCategory": {
+      "title": "MenuCategory",
+      "description": "A restaurant menu category grouping menu items.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique category slug ID"
+        },
+        "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Arabic category heading"
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Optional short note about inclusions"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Key referencing a bundled category photo"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order index"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the category is visible on the public menu"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": ["id", "nameAr", "subtitle", "imageKey", "sortOrder", "isActive", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A restaurant menu item with one or more size/bread price variants and optional discount prices.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique menu item ID"
+        },
+        "categoryId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Parent category ID"
+        },
+        "nameAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Arabic dish name"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Optional dish ingredients or serving description"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Unique product photo path or URL"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Bounded list (1-6) of { label, price, originalPrice? } pricing options"
+        },
+        "isAvailable": {
+          "type": "boolean",
+          "description": "Whether the item is currently available for ordering"
+        },
+        "isFeatured": {
+          "type": "boolean",
+          "description": "Whether the item is highlighted in the Popular section"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order within its category"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "id",
+        "categoryId",
+        "nameAr",
+        "description",
+        "imageUrl",
+        "variants",
+        "isAvailable",
+        "isFeatured",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "DailyOffer": {
+      "title": "DailyOffer",
+      "description": "Promotional combo meal or daily offer with original and discounted pricing.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique offer ID"
+        },
+        "titleAr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Arabic offer headline"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Offer contents and serving notes"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Offer photo path or URL"
+        },
+        "originalPrice": {
+          "type": "number",
+          "description": "Original pre-discount price in EGP"
+        },
+        "offerPrice": {
+          "type": "number",
+          "description": "Discounted offer price in EGP"
+        },
+        "badgeText": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Short offer label (e.g. عرض اليوم)"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether the offer is active and visible on the public menu"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order index"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "id",
+        "titleAr",
+        "description",
+        "imageUrl",
+        "originalPrice",
+        "offerPrice",
+        "badgeText",
+        "isActive",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Registered restaurant administrator document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Admin email address"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Static admin role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation server timestamp"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "AdminBootstrapLock": {
+      "title": "AdminBootstrapLock",
+      "description": "Immutable one-time lock document written atomically when the first email/password restaurant admin claims access.",
+      "type": "object",
+      "properties": {
+        "initialized": {
+          "type": "boolean",
+          "description": "Always true once initial admin setup has completed"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the first restaurant admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of initial admin claim"
+        }
+      },
+      "required": ["initialized", "ownerUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Single public restaurant profile document at /settings/restaurant"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/MenuCategory" },
+      "description": "Restaurant menu categories"
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant menu items and variant pricing"
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/DailyOffer" },
+      "description": "Daily combo offers and promotional discounts"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authoritative admin role records"
+    },
+    "/adminSetup/{setupId}": {
+      "schema": { "$ref": "#/entities/AdminBootstrapLock" },
+      "description": "Immutable single lock document (/adminSetup/lock) preventing unauthorized admin self-registration after first setup"
+    }
+  }
+}

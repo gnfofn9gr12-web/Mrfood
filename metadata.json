@@ -1,0 +1,6 @@
+{
+  "name": "مطعم مستر فود — MR. FOOD Menu",
+  "description": "المنيو الإلكتروني التفاعلي لمطعم مستر فود (MR. FOOD) بالمحمودية مع لوحة مدير متكاملة لتعديل الأصناف والأسعار وروابط السوشيال ميديا.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

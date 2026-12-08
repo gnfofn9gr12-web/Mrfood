@@ -1,0 +1,334 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Shared hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Authoritative UID-based admin registry (works with Email/Password without Gmail or email verification)
+    // Plus verified owner email fallback (email_verified required whenever matching on email to prevent spoofing)
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        (request.auth.token.email_verified == true && request.auth.token.email == 'gnfofn9gr12@gmail.com')
+      );
+    }
+
+    // Optional URL helper (empty string or valid http/https URL <= 300 chars)
+    function isValidOptionalUrl(val) {
+      return val is string &&
+        val.size() <= 300 &&
+        (val.size() == 0 || val.matches('^https?://.+'));
+    }
+
+    // Optional image URL or bundled asset path helper (empty, /src/assets/..., or http/https <= 300 chars)
+    function isValidOptionalImagePath(val) {
+      return val is string &&
+        val.size() <= 300 &&
+        (val.size() == 0 || val.matches('^(https?://.+|/src/assets/.+|/assets/.+)'));
+    }
+
+    // Validation Blueprint: DeliveryZone entry
+    function isValidDeliveryZone(z) {
+      return z is map &&
+        z.keys().hasAll(['id', 'nameAr', 'fee', 'estimatedMinutes']) &&
+        z.keys().hasOnly(['id', 'nameAr', 'fee', 'estimatedMinutes']) &&
+        isValidId(z.id) &&
+        z.id.size() <= 64 &&
+        z.nameAr is string && z.nameAr.size() >= 1 && z.nameAr.size() <= 60 &&
+        z.fee is number && z.fee >= 0 && z.fee <= 500 &&
+        z.estimatedMinutes is number && z.estimatedMinutes >= 5 && z.estimatedMinutes <= 180;
+    }
+
+    // Total Array Guarding for up to 12 delivery zones
+    function isValidDeliveryZonesList(list) {
+      return list is list &&
+        list.size() <= 12 &&
+        (list.size() < 1 || isValidDeliveryZone(list[0])) &&
+        (list.size() < 2 || isValidDeliveryZone(list[1])) &&
+        (list.size() < 3 || isValidDeliveryZone(list[2])) &&
+        (list.size() < 4 || isValidDeliveryZone(list[3])) &&
+        (list.size() < 5 || isValidDeliveryZone(list[4])) &&
+        (list.size() < 6 || isValidDeliveryZone(list[5])) &&
+        (list.size() < 7 || isValidDeliveryZone(list[6])) &&
+        (list.size() < 8 || isValidDeliveryZone(list[7])) &&
+        (list.size() < 9 || isValidDeliveryZone(list[8])) &&
+        (list.size() < 10 || isValidDeliveryZone(list[9])) &&
+        (list.size() < 11 || isValidDeliveryZone(list[10])) &&
+        (list.size() < 12 || isValidDeliveryZone(list[11]));
+    }
+
+    // Validation Blueprint: RestaurantSettings
+    function isValidRestaurantSettings(data) {
+      return data.keys().hasAll([
+          'nameAr', 'nameEn', 'tagline', 'heroSubtitle', 'heroDescription',
+          'address', 'workingHours', 'phone', 'whatsapp',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'nameAr', 'nameEn', 'tagline', 'heroSubtitle', 'heroDescription',
+          'address', 'workingHours', 'phone', 'whatsapp',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl',
+          'googleMapsUrl', 'heroImageUrl',
+          'openHour', 'closeHour', 'deliveryZones', 'updatedAt'
+        ]) &&
+        data.nameAr is string && data.nameAr.size() >= 1 && data.nameAr.size() <= 80 &&
+        data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 60 &&
+        data.tagline is string && data.tagline.size() <= 100 &&
+        data.heroSubtitle is string && data.heroSubtitle.size() <= 140 &&
+        data.heroDescription is string && data.heroDescription.size() <= 360 &&
+        data.address is string && data.address.size() <= 200 &&
+        data.workingHours is string && data.workingHours.size() <= 120 &&
+        data.phone is string && data.phone.size() <= 30 && data.phone.matches('^[0-9+\\-\\s]{0,30}$') &&
+        data.whatsapp is string && data.whatsapp.size() <= 30 && data.whatsapp.matches('^[0-9+\\-\\s]{0,30}$') &&
+        isValidOptionalUrl(data.facebookUrl) &&
+        isValidOptionalUrl(data.instagramUrl) &&
+        isValidOptionalUrl(data.tiktokUrl) &&
+        (!('googleMapsUrl' in data) || isValidOptionalUrl(data.googleMapsUrl)) &&
+        (!('heroImageUrl' in data) || isValidOptionalImagePath(data.heroImageUrl)) &&
+        (!('openHour' in data) || (data.openHour is number && data.openHour >= 0 && data.openHour <= 23)) &&
+        (!('closeHour' in data) || (data.closeHour is number && data.closeHour >= 0 && data.closeHour <= 23)) &&
+        (!('deliveryZones' in data) || isValidDeliveryZonesList(data.deliveryZones)) &&
+        data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: MenuCategory
+    function isValidMenuCategory(data, categoryId) {
+      return data.keys().hasAll(['id', 'nameAr', 'subtitle', 'imageKey', 'sortOrder', 'isActive', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'nameAr', 'subtitle', 'imageKey', 'sortOrder', 'isActive', 'updatedAt']) &&
+        data.id == categoryId &&
+        isValidId(data.id) &&
+        data.id.size() <= 64 &&
+        data.nameAr is string && data.nameAr.size() >= 1 && data.nameAr.size() <= 80 &&
+        data.subtitle is string && data.subtitle.size() <= 140 &&
+        data.imageKey is string && data.imageKey.size() <= 64 &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999 &&
+        data.isActive is bool &&
+        data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: Variant entry (optional originalPrice for discounts)
+    function isValidVariant(v) {
+      return v is map &&
+        v.keys().hasAll(['label', 'price']) &&
+        v.keys().hasOnly(['label', 'price', 'originalPrice']) &&
+        v.label is string && v.label.size() >= 1 && v.label.size() <= 40 &&
+        v.price is number && v.price >= 0 && v.price <= 50000 &&
+        (!('originalPrice' in v) || (v.originalPrice is number && v.originalPrice >= 0 && v.originalPrice <= 50000));
+    }
+
+    // Total Array Guarding for up to 6 variants
+    function isValidVariantsList(list) {
+      return list is list &&
+        list.size() >= 1 &&
+        list.size() <= 6 &&
+        isValidVariant(list[0]) &&
+        (list.size() < 2 || isValidVariant(list[1])) &&
+        (list.size() < 3 || isValidVariant(list[2])) &&
+        (list.size() < 4 || isValidVariant(list[3])) &&
+        (list.size() < 5 || isValidVariant(list[4])) &&
+        (list.size() < 6 || isValidVariant(list[5]));
+    }
+
+    // Validation Blueprint: MenuItem
+    function isValidMenuItem(data, itemId) {
+      return data.keys().hasAll([
+          'id', 'categoryId', 'nameAr', 'description', 'imageUrl', 'variants',
+          'isAvailable', 'isFeatured', 'sortOrder', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'categoryId', 'nameAr', 'description', 'imageUrl', 'variants',
+          'isAvailable', 'isFeatured', 'sortOrder', 'updatedAt'
+        ]) &&
+        data.id == itemId &&
+        isValidId(data.id) &&
+        data.id.size() <= 64 &&
+        isValidId(data.categoryId) &&
+        data.categoryId.size() <= 64 &&
+        data.nameAr is string && data.nameAr.size() >= 1 && data.nameAr.size() <= 100 &&
+        data.description is string && data.description.size() <= 240 &&
+        isValidOptionalImagePath(data.imageUrl) &&
+        isValidVariantsList(data.variants) &&
+        data.isAvailable is bool &&
+        data.isFeatured is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 9999 &&
+        data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: DailyOffer
+    function isValidDailyOffer(data, offerId) {
+      return data.keys().hasAll([
+          'id', 'titleAr', 'description', 'imageUrl', 'originalPrice', 'offerPrice',
+          'badgeText', 'isActive', 'sortOrder', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'titleAr', 'description', 'imageUrl', 'originalPrice', 'offerPrice',
+          'badgeText', 'isActive', 'sortOrder', 'updatedAt'
+        ]) &&
+        data.id == offerId &&
+        isValidId(data.id) &&
+        data.id.size() <= 64 &&
+        data.titleAr is string && data.titleAr.size() >= 1 && data.titleAr.size() <= 100 &&
+        data.description is string && data.description.size() <= 240 &&
+        isValidOptionalImagePath(data.imageUrl) &&
+        data.originalPrice is number && data.originalPrice >= 1 && data.originalPrice <= 50000 &&
+        data.offerPrice is number && data.offerPrice >= 0 && data.offerPrice <= 50000 &&
+        data.badgeText is string && data.badgeText.size() <= 30 &&
+        data.isActive is bool &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999 &&
+        data.updatedAt == request.time;
+    }
+
+    // Validation Blueprint: AdminUser
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // Validation Blueprint: AdminBootstrapLock (no PII)
+    function isValidAdminLock(data) {
+      return data.keys().hasAll(['initialized', 'ownerUid', 'createdAt']) &&
+        data.keys().hasOnly(['initialized', 'ownerUid', 'createdAt']) &&
+        data.initialized == true &&
+        data.ownerUid == request.auth.uid &&
+        isValidId(data.ownerUid) &&
+        data.createdAt == request.time;
+    }
+
+    // /settings/restaurant — Public read for restaurant info, hours & delivery zones, Admin write
+    match /settings/{settingId} {
+      allow get: if settingId == 'restaurant';
+      allow create: if isSignedIn() && settingId == 'restaurant' && isValidRestaurantSettings(incoming()) && isAdmin();
+      allow update: if isSignedIn() &&
+        settingId == 'restaurant' &&
+        isValidRestaurantSettings(incoming()) &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'nameAr', 'nameEn', 'tagline', 'heroSubtitle', 'heroDescription',
+          'address', 'workingHours', 'phone', 'whatsapp',
+          'facebookUrl', 'instagramUrl', 'tiktokUrl',
+          'googleMapsUrl', 'heroImageUrl',
+          'openHour', 'closeHour', 'deliveryZones', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    // /categories/{categoryId} — Active categories readable by public, full CRUD by Admin
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(categoryId) && isValidMenuCategory(incoming(), categoryId) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(categoryId) &&
+        isValidMenuCategory(incoming(), categoryId) &&
+        incoming().id == existing().id &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'nameAr', 'subtitle', 'imageKey', 'sortOrder', 'isActive', 'updatedAt'
+        ]);
+      allow delete: if isSignedIn() && isValidId(categoryId) && isAdmin();
+    }
+
+    // /menuItems/{itemId} — Available items readable by public, full CRUD by Admin
+    match /menuItems/{itemId} {
+      allow get: if isValidId(itemId) && (existing().isAvailable == true || isAdmin());
+      allow list: if resource.data.isAvailable == true || isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(itemId) &&
+        isValidMenuItem(incoming(), itemId) &&
+        isAdmin() &&
+        existsAfter(/databases/$(database)/documents/categories/$(incoming().categoryId));
+      allow update: if isSignedIn() &&
+        isValidId(itemId) &&
+        isValidMenuItem(incoming(), itemId) &&
+        incoming().id == existing().id &&
+        isAdmin() &&
+        existsAfter(/databases/$(database)/documents/categories/$(incoming().categoryId)) &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'categoryId', 'nameAr', 'description', 'imageUrl', 'variants',
+          'isAvailable', 'isFeatured', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isSignedIn() && isValidId(itemId) && isAdmin();
+    }
+
+    // /offers/{offerId} — Active daily combo offers readable by public, full CRUD by Admin
+    match /offers/{offerId} {
+      allow get: if isValidId(offerId) && (existing().isActive == true || isAdmin());
+      allow list: if resource.data.isActive == true || isAdmin();
+      allow create: if isSignedIn() && isValidId(offerId) && isValidDailyOffer(incoming(), offerId) && isAdmin();
+      allow update: if isSignedIn() &&
+        isValidId(offerId) &&
+        isValidDailyOffer(incoming(), offerId) &&
+        incoming().id == existing().id &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'titleAr', 'description', 'imageUrl', 'originalPrice', 'offerPrice',
+          'badgeText', 'isActive', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isSignedIn() && isValidId(offerId) && isAdmin();
+    }
+
+    // /adminSetup/lock — Immutable one-time lock written atomically with first admin record
+    match /adminSetup/{setupId} {
+      allow get: if isSignedIn() && setupId == 'lock';
+      allow create: if isSignedIn() &&
+        setupId == 'lock' &&
+        isValidAdminLock(incoming()) &&
+        !exists(/databases/$(database)/documents/adminSetup/lock) &&
+        existsAfter(/databases/$(database)/documents/admins/$(request.auth.uid));
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    // /admins/{adminUid} — Strictly Admin-only PII-protected role registry (+ one-time atomic first-admin claim)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (
+        (isSignedIn() && adminUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time && (
+          isAdmin() ||
+          (
+            adminUid == request.auth.uid &&
+            incoming().email == request.auth.token.email &&
+            !exists(/databases/$(database)/documents/adminSetup/lock) &&
+            existsAfter(/databases/$(database)/documents/adminSetup/lock)
+          )
+        );
+      allow update: if isSignedIn() &&
+        isValidId(adminUid) &&
+        isValidAdminUser(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isSignedIn() && isValidId(adminUid) && isAdmin();
+    }
+  }
+}
