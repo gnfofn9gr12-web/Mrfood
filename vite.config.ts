@@ -12,7 +12,7 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'og-cover.jpg'],
+        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'og-logo.jpg', 'og-cover.jpg'],
         manifest: {
           id: '/',
           name: 'مطعم مستر فود — MR. FOOD',
