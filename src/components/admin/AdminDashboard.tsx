@@ -187,9 +187,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   if (!hasAccess) {
     return (
       <section className="max-w-lg mx-auto px-4 py-12 sm:py-20">
-        <div className="bg-[#202024] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6">
+        <div className="bg-[#363639] border border-white/[0.08] rounded-2xl p-6 sm:p-8 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#F5A61C]/15 text-[#F5A61C] flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-[#D8A446]/15 text-[#D8A446] flex items-center justify-center shrink-0">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div className="space-y-1.5">
@@ -244,7 +244,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
                   placeholder="admin@mrfood.com"
-                  className="w-full pr-10 pl-3.5 py-3 rounded-xl bg-[#151518] border border-white/10 text-sm text-white text-left placeholder:text-zinc-500 focus:outline-none focus:border-[#F5A61C]"
+                  className="w-full pr-10 pl-3.5 py-3 rounded-xl bg-[#262628] border border-white/10 text-sm text-white text-left placeholder:text-zinc-500 focus:outline-none focus:border-[#D8A446]"
                 />
               </div>
             </div>
@@ -266,7 +266,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pr-10 pl-11 py-3 rounded-xl bg-[#151518] border border-white/10 text-sm text-white text-left placeholder:text-zinc-500 focus:outline-none focus:border-[#F5A61C]"
+                  className="w-full pr-10 pl-11 py-3 rounded-xl bg-[#262628] border border-white/10 text-sm text-white text-left placeholder:text-zinc-500 focus:outline-none focus:border-[#D8A446]"
                 />
                 <button
                   type="button"
@@ -282,7 +282,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <button
               type="submit"
               disabled={isSubmittingAuth}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] disabled:opacity-60 text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] disabled:opacity-60 text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
             >
               <LogIn className="w-4 h-4" />
               <span>
@@ -323,7 +323,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             type="button"
             onClick={handleCloudPublish}
             disabled={isSyncing}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#27272D] hover:bg-[#32323B] border border-white/10 text-xs font-bold text-[#F5A61C] transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#434347] hover:bg-[#545458] border border-white/10 text-xs font-bold text-[#D8A446] transition-colors whitespace-nowrap cursor-pointer"
           >
             <CloudUpload className="w-4 h-4" />
             <span>
@@ -337,7 +337,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           <button
             type="button"
             onClick={onSignOut}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#202024] hover:bg-[#2A2A31] border border-white/10 text-xs font-bold text-zinc-300 transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#363639] hover:bg-[#454549] border border-white/10 text-xs font-bold text-zinc-300 transition-colors whitespace-nowrap cursor-pointer"
           >
             <LogOut className="w-4 h-4" />
             <span>خروج</span>
@@ -348,7 +348,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {syncMessage && (
         <div
           role="status"
-          className="p-4 rounded-xl bg-[#F5A61C]/10 border border-[#F5A61C]/30 text-sm text-[#F5A61C]"
+          className="p-4 rounded-xl bg-[#D8A446]/10 border border-[#D8A446]/30 text-sm text-[#D8A446]"
         >
           {syncMessage}
         </div>
@@ -367,8 +367,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick={() => setActiveTab('items')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === 'items'
-              ? 'bg-[#F5A61C] text-[#141416]'
-              : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+              ? 'bg-[#D8A446] text-[#1F1F20]'
+              : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
           }`}
         >
           <UtensilsCrossed className="w-4 h-4" />
@@ -382,8 +382,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick={() => setActiveTab('offers')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === 'offers'
-              ? 'bg-[#F5A61C] text-[#141416]'
-              : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+              ? 'bg-[#D8A446] text-[#1F1F20]'
+              : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Flame className="w-4 h-4" />
@@ -397,8 +397,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick={() => setActiveTab('categories')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === 'categories'
-              ? 'bg-[#F5A61C] text-[#141416]'
-              : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+              ? 'bg-[#D8A446] text-[#1F1F20]'
+              : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
           }`}
         >
           <FolderPlus className="w-4 h-4" />
@@ -412,8 +412,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick={() => setActiveTab('qr')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === 'qr'
-              ? 'bg-[#F5A61C] text-[#141416]'
-              : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+              ? 'bg-[#D8A446] text-[#1F1F20]'
+              : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
           }`}
         >
           <QrCode className="w-4 h-4" />
@@ -427,8 +427,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           onClick={() => setActiveTab('social')}
           className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-colors whitespace-nowrap cursor-pointer ${
             activeTab === 'social'
-              ? 'bg-[#F5A61C] text-[#141416]'
-              : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+              ? 'bg-[#D8A446] text-[#1F1F20]'
+              : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
           }`}
         >
           <Share2 className="w-4 h-4" />
@@ -452,7 +452,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="ابحث عن صنف لتعديل سعره..."
-                  className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-[#202024] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#F5A61C]"
+                  className="w-full pr-10 pl-3 py-2.5 rounded-xl bg-[#363639] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D8A446]"
                 />
               </div>
 
@@ -463,7 +463,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 id="admin-cat-filter"
                 value={categoryFilter}
                 onChange={(e) => setCategoryFilter(e.target.value)}
-                className="px-3.5 py-2.5 rounded-xl bg-[#202024] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="px-3.5 py-2.5 rounded-xl bg-[#363639] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               >
                 <option value="all">كل الأقسام ({items.length})</option>
                 {categories.map((cat) => (
@@ -480,18 +480,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 setEditingItem(null);
                 setIsAddModalOpen(true);
               }}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-sm font-extrabold transition-colors whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-sm font-extrabold transition-colors whitespace-nowrap cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>إضافة صنف جديد</span>
             </button>
           </div>
 
-          <div className="bg-[#202024] border border-white/[0.08] rounded-2xl overflow-hidden">
+          <div className="bg-[#363639] border border-white/[0.08] rounded-2xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-right border-collapse">
                 <thead>
-                  <tr className="border-b border-white/[0.08] text-xs text-zinc-400 bg-[#1A1A1E]">
+                  <tr className="border-b border-white/[0.08] text-xs text-zinc-400 bg-[#2B2B2D]">
                     <th className="py-3.5 px-4 font-bold">الصنف</th>
                     <th className="py-3.5 px-4 font-bold">القسم</th>
                     <th className="py-3.5 px-4 font-bold">الأسعار والأحجام</th>
@@ -510,7 +510,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                       >
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#151518] border border-white/[0.08] shrink-0 flex items-center justify-center">
+                            <div className="w-12 h-12 rounded-xl overflow-hidden bg-[#262628] border border-white/[0.08] shrink-0 flex items-center justify-center">
                               {item.imageUrl ? (
                                 <img
                                   src={item.imageUrl}
@@ -520,7 +520,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <UtensilsCrossed className="w-5 h-5 text-[#F5A61C]/60" />
+                                <UtensilsCrossed className="w-5 h-5 text-[#D8A446]/60" />
                               )}
                             </div>
                             <div className="min-w-0">
@@ -537,7 +537,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                           {cat?.nameAr || item.categoryId}
                         </td>
                         <td className="py-3.5 px-4 tabular-nums">
-                          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-[#F5A61C]">
+                          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-bold text-[#D8A446]">
                             {item.variants.map((v, i) => (
                               <span key={i} className="whitespace-nowrap">
                                 {item.variants.length > 1 ? `${v.label}: ` : ''}
@@ -575,7 +575,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                               title="الأكثر طلباً"
                               className={`p-2 rounded-lg transition-colors cursor-pointer ${
                                 item.isFeatured
-                                  ? 'text-[#F5A61C] bg-[#F5A61C]/15'
+                                  ? 'text-[#D8A446] bg-[#D8A446]/15'
                                   : 'text-zinc-500 hover:text-zinc-200 hover:bg-white/5'
                               }`}
                             >
@@ -612,7 +612,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 setIsAddModalOpen(true);
                               }}
                               aria-label={`تعديل ${item.nameAr}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#2B2B33] hover:bg-[#F5A61C] text-zinc-200 hover:text-[#141416] text-xs font-bold transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#47474B] hover:bg-[#D8A446] text-zinc-200 hover:text-[#1F1F20] text-xs font-bold transition-colors cursor-pointer"
                             >
                               <Edit3 className="w-3.5 h-3.5" />
                               <span>تعديل</span>
@@ -633,7 +633,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setConfirmDeleteId(null)}
-                                  className="px-2 py-1.5 rounded-lg bg-[#2B2B33] text-zinc-300 text-xs cursor-pointer"
+                                  className="px-2 py-1.5 rounded-lg bg-[#47474B] text-zinc-300 text-xs cursor-pointer"
                                 >
                                   إلغاء
                                 </button>
@@ -672,7 +672,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <form
             onSubmit={handleAddCategory}
-            className="lg:col-span-4 bg-[#202024] border border-white/[0.08] rounded-2xl p-6 space-y-4 h-fit"
+            className="lg:col-span-4 bg-[#363639] border border-white/[0.08] rounded-2xl p-6 space-y-4 h-fit"
           >
             <h3 className="text-lg font-extrabold text-white">إضافة قسم جديد</h3>
             {catError && (
@@ -691,7 +691,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 value={newCatName}
                 onChange={(e) => setNewCatName(e.target.value)}
                 placeholder="مثال: المشروبات أو الحلويات"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               />
             </div>
             <div>
@@ -705,7 +705,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 value={newCatSubtitle}
                 onChange={(e) => setNewCatSubtitle(e.target.value)}
                 placeholder="مثال: تقدم ساخنة مع صوص خاص"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               />
             </div>
             <div>
@@ -716,7 +716,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                 id="new-cat-img"
                 value={newCatImage}
                 onChange={(e) => setNewCatImage(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               >
                 <option value="shawarma">شاورما عربي</option>
                 <option value="fatta">فتة</option>
@@ -728,14 +728,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             </div>
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>إضافة القسم</span>
             </button>
           </form>
 
-          <div className="lg:col-span-8 bg-[#202024] border border-white/[0.08] rounded-2xl divide-y divide-white/[0.06]">
+          <div className="lg:col-span-8 bg-[#363639] border border-white/[0.08] rounded-2xl divide-y divide-white/[0.06]">
             {categories.map((cat) => {
               const count = items.filter((i) => i.categoryId === cat.id).length;
               return (

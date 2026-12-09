@@ -3,11 +3,11 @@
 @theme {
   --font-sans: "Cairo", system-ui, -apple-system, sans-serif;
   --font-display: "Outfit", "Cairo", sans-serif;
-  --color-brand-amber: #F5A61C;
-  --color-brand-amber-hover: #E0920D;
-  --color-brand-charcoal: #161618;
-  --color-brand-surface: #202024;
-  --color-brand-elevated: #28282E;
+  --color-brand-amber: #D8A446;
+  --color-brand-amber-hover: #C49033;
+  --color-brand-charcoal: #2B2B2D;
+  --color-brand-surface: #363639;
+  --color-brand-elevated: #454549;
 }
 
 @layer base {
@@ -15,8 +15,8 @@
   body {
     scroll-behavior: smooth;
     font-family: "Cairo", system-ui, -apple-system, sans-serif;
-    background-color: #161618;
-    color: #F5F5F7;
+    background-color: #2B2B2D;
+    color: #FAFAFA;
     overflow-x: clip;
   }
 

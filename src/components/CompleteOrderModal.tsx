@@ -33,8 +33,8 @@ const AddonRow: React.FC<AddonRowProps> = ({
   const cartEntry = cart.find((c) => c.key === cartKey);
 
   return (
-    <div className="bg-[#232328] border border-white/[0.08] hover:border-[#F5A61C]/30 rounded-xl p-3 flex items-center gap-3 transition-colors">
-      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#18181B] border border-white/[0.06] shrink-0 flex items-center justify-center">
+    <div className="bg-[#3A3A3D] border border-white/[0.08] hover:border-[#D8A446]/30 rounded-xl p-3 flex items-center gap-3 transition-colors">
+      <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#2B2B2D] border border-white/[0.06] shrink-0 flex items-center justify-center">
         {item.imageUrl && !imgFailed ? (
           <img
             src={item.imageUrl}
@@ -44,7 +44,7 @@ const AddonRow: React.FC<AddonRowProps> = ({
             className="w-full h-full object-cover"
           />
         ) : (
-          <UtensilsCrossed className="w-6 h-6 text-[#F5A61C]/65" />
+          <UtensilsCrossed className="w-6 h-6 text-[#D8A446]/65" />
         )}
       </div>
 
@@ -53,19 +53,19 @@ const AddonRow: React.FC<AddonRowProps> = ({
         {item.description && (
           <p className="text-xs text-zinc-400 line-clamp-1 mt-0.5">{item.description}</p>
         )}
-        <p className="text-sm font-black text-[#F5A61C] tabular-nums mt-1">
+        <p className="text-sm font-black text-[#D8A446] tabular-nums mt-1">
           +{defaultVariant.price} ج.م
         </p>
       </div>
 
       <div className="shrink-0">
         {cartEntry ? (
-          <div className="inline-flex items-center gap-1.5 bg-[#161618] border border-[#F5A61C]/40 rounded-xl p-1">
+          <div className="inline-flex items-center gap-1.5 bg-[#2B2B2D] border border-[#D8A446]/40 rounded-xl p-1">
             <button
               type="button"
               onClick={() => onUpdateCartQty(cartKey, 1)}
               aria-label={`زيادة ${item.nameAr}`}
-              className="w-7 h-7 rounded-lg bg-[#F5A61C] text-[#141416] flex items-center justify-center hover:bg-[#E0920D] transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-[#D8A446] text-[#1F1F20] flex items-center justify-center hover:bg-[#C49033] transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
             </button>
@@ -76,7 +76,7 @@ const AddonRow: React.FC<AddonRowProps> = ({
               type="button"
               onClick={() => onUpdateCartQty(cartKey, -1)}
               aria-label={`تقليل ${item.nameAr}`}
-              className="w-7 h-7 rounded-lg bg-[#28282E] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 transition-colors cursor-pointer"
+              className="w-7 h-7 rounded-lg bg-[#454549] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 transition-colors cursor-pointer"
             >
               <Minus className="w-3.5 h-3.5" />
             </button>
@@ -86,7 +86,7 @@ const AddonRow: React.FC<AddonRowProps> = ({
             type="button"
             onClick={() => onAddAddon(item, defaultVariant.label, defaultVariant.price)}
             aria-label={`إضافة ${item.nameAr} إلى الطلب`}
-            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#2B2B33] hover:bg-[#F5A61C] text-white hover:text-[#141416] text-xs font-extrabold transition-colors whitespace-nowrap cursor-pointer"
+            className="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-[#47474B] hover:bg-[#D8A446] text-white hover:text-[#1F1F20] text-xs font-extrabold transition-colors whitespace-nowrap cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>إضافة</span>
@@ -125,7 +125,7 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full sm:max-w-lg bg-[#1B1B1F] border-t sm:border border-white/10 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div className="relative z-10 w-full sm:max-w-lg bg-[#313134] border-t sm:border border-white/10 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
         {/* Header */}
         <div className="px-5 py-4 border-b border-white/[0.08] flex items-start justify-between gap-3">
           <div className="space-y-1 min-w-0">
@@ -138,7 +138,7 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
               </p>
             )}
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#F5A61C] shrink-0" />
+              <Sparkles className="w-5 h-5 text-[#D8A446] shrink-0" />
               <h2 className="text-lg sm:text-xl font-black text-white">كمّل طلبك</h2>
             </div>
             <p className="text-xs sm:text-sm text-zinc-400">
@@ -150,7 +150,7 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="إغلاق قائمة الإضافات"
-            className="w-9 h-9 rounded-xl bg-[#26262C] text-zinc-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[#434347] text-zinc-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -161,7 +161,7 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
           {coreAddons.length > 0 && (
             <div className="space-y-3">
               <div className="flex items-baseline justify-between">
-                <h3 className="text-sm font-extrabold text-[#F5A61C]">
+                <h3 className="text-sm font-extrabold text-[#D8A446]">
                   إضافات مستر فود
                 </h3>
                 <span className="text-xs text-zinc-500">بطاطس وتومية طازجة</span>
@@ -226,11 +226,11 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-5 border-t border-white/[0.08] bg-[#161618] space-y-3">
+        <div className="p-5 border-t border-white/[0.08] bg-[#2B2B2D] space-y-3">
           <button
             type="button"
             onClick={onProceedToCart}
-            className="w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+            className="w-full flex items-center justify-between gap-3 px-5 py-3.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
           >
             <span className="inline-flex items-center gap-2">
               <ShoppingBag className="w-4 h-4" />
@@ -242,7 +242,7 @@ export const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-2.5 rounded-xl bg-[#232328] hover:bg-[#2C2C33] text-xs font-bold text-zinc-200 transition-colors cursor-pointer"
+            className="w-full py-2.5 rounded-xl bg-[#3A3A3D] hover:bg-[#4A4A4E] text-xs font-bold text-zinc-200 transition-colors cursor-pointer"
           >
             متابعة تصفح المنيو
           </button>

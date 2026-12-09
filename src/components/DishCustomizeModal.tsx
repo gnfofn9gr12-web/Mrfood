@@ -102,11 +102,11 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full sm:max-w-lg bg-[#1B1B1F] border-t sm:border border-white/10 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="relative z-10 w-full sm:max-w-lg bg-[#313134] border-t sm:border border-white/10 rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         {/* Modal Header */}
         <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#151518] border border-white/[0.08] shrink-0 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-xl overflow-hidden bg-[#262628] border border-white/[0.08] shrink-0 flex items-center justify-center">
               {item.imageUrl && !imgFailed ? (
                 <img
                   src={item.imageUrl}
@@ -116,7 +116,7 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <UtensilsCrossed className="w-6 h-6 text-[#F5A61C]/65" />
+                <UtensilsCrossed className="w-6 h-6 text-[#D8A446]/65" />
               )}
             </div>
             <div className="min-w-0">
@@ -133,7 +133,7 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="إغلاق نافذة التخصيص"
-            className="w-9 h-9 rounded-xl bg-[#26262C] text-zinc-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[#434347] text-zinc-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -156,8 +156,8 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
                       aria-pressed={isActive}
                       className={`px-3 py-2.5 rounded-xl border text-xs font-extrabold transition-colors tabular-nums cursor-pointer ${
                         isActive
-                          ? 'bg-[#F5A61C]/15 border-[#F5A61C] text-[#F5A61C]'
-                          : 'bg-[#232328] border-white/10 text-zinc-300 hover:border-white/25'
+                          ? 'bg-[#D8A446]/15 border-[#D8A446] text-[#D8A446]'
+                          : 'bg-[#3A3A3D] border-white/10 text-zinc-300 hover:border-white/25'
                       }`}
                     >
                       {v.label} · {v.price} ج.م
@@ -183,8 +183,8 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
                     onClick={() => setSpiceId(opt.id)}
                     className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#F5A61C]/15 border-[#F5A61C] text-[#F5A61C]'
-                        : 'bg-[#232328] border-white/10 text-zinc-200 hover:border-white/25'
+                        ? 'bg-[#D8A446]/15 border-[#D8A446] text-[#D8A446]'
+                        : 'bg-[#3A3A3D] border-white/10 text-zinc-200 hover:border-white/25'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -211,8 +211,8 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
                     onClick={() => toggleOption(opt.id)}
                     className={`flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#F5A61C]/15 border-[#F5A61C] text-[#F5A61C]'
-                        : 'bg-[#232328] border-white/10 text-zinc-200 hover:border-white/25'
+                        ? 'bg-[#D8A446]/15 border-[#D8A446] text-[#D8A446]'
+                        : 'bg-[#3A3A3D] border-white/10 text-zinc-200 hover:border-white/25'
                     }`}
                   >
                     <span>{opt.label}</span>
@@ -237,23 +237,23 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
                     onClick={() => toggleOption(opt.id)}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                       isSelected
-                        ? 'bg-[#F5A61C]/15 border-[#F5A61C] text-white'
-                        : 'bg-[#232328] border-white/10 text-zinc-200 hover:border-white/25'
+                        ? 'bg-[#D8A446]/15 border-[#D8A446] text-white'
+                        : 'bg-[#3A3A3D] border-white/10 text-zinc-200 hover:border-white/25'
                     }`}
                   >
                     <span className="inline-flex items-center gap-2">
                       <span
                         className={`w-5 h-5 rounded-md flex items-center justify-center border ${
                           isSelected
-                            ? 'bg-[#F5A61C] border-[#F5A61C] text-[#141416]'
-                            : 'border-white/20 bg-[#161618]'
+                            ? 'bg-[#D8A446] border-[#D8A446] text-[#1F1F20]'
+                            : 'border-white/20 bg-[#2B2B2D]'
                         }`}
                       >
                         {isSelected && <Check className="w-3.5 h-3.5" />}
                       </span>
                       <span>{opt.label}</span>
                     </span>
-                    <span className="text-[#F5A61C] font-extrabold tabular-nums whitespace-nowrap">
+                    <span className="text-[#D8A446] font-extrabold tabular-nums whitespace-nowrap">
                       +{opt.priceDelta} ج.م
                     </span>
                   </button>
@@ -277,19 +277,19 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
               value={customNote}
               onChange={(e) => setCustomNote(e.target.value)}
               placeholder="مثال: عيش محمص زيادة أو صوص جانبي"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#232328] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#F5A61C]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#3A3A3D] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D8A446]"
             />
           </div>
         </div>
 
         {/* Sticky Footer CTA */}
-        <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#161618] flex items-center gap-3">
-          <div className="inline-flex items-center gap-1.5 bg-[#232328] border border-white/10 rounded-xl p-1 shrink-0">
+        <div className="p-4 sm:p-5 border-t border-white/[0.08] bg-[#2B2B2D] flex items-center gap-3">
+          <div className="inline-flex items-center gap-1.5 bg-[#3A3A3D] border border-white/10 rounded-xl p-1 shrink-0">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(20, q + 1))}
               aria-label="زيادة الكمية"
-              className="w-9 h-9 rounded-lg bg-[#F5A61C] text-[#141416] flex items-center justify-center hover:bg-[#E0920D] cursor-pointer"
+              className="w-9 h-9 rounded-lg bg-[#D8A446] text-[#1F1F20] flex items-center justify-center hover:bg-[#C49033] cursor-pointer"
             >
               <Plus className="w-4 h-4" />
             </button>
@@ -300,7 +300,7 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="تقليل الكمية"
-              className="w-9 h-9 rounded-lg bg-[#2D2D35] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 cursor-pointer"
+              className="w-9 h-9 rounded-lg bg-[#4A4A4E] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 cursor-pointer"
             >
               <Minus className="w-4 h-4" />
             </button>
@@ -309,7 +309,7 @@ export const DishCustomizeModal: React.FC<DishCustomizeModalProps> = ({
           <button
             type="button"
             onClick={handleConfirm}
-            className="flex-1 flex items-center justify-between gap-2 px-5 py-3 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-between gap-2 px-5 py-3 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
           >
             <span>إضافة للسلة</span>
             <span className="tabular-nums font-black">{lineTotal} ج.م</span>

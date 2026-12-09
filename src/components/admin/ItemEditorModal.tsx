@@ -133,7 +133,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
     >
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-xl bg-[#1D1D21] border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div className="relative z-10 w-full max-w-xl bg-[#313134] border border-white/10 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
         <div className="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between">
           <h3 className="text-lg font-extrabold text-white">
             {item ? 'تعديل الصنف والسعر' : 'إضافة صنف جديد'}
@@ -142,7 +142,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="إغلاق نافذة التعديل"
-            className="w-9 h-9 rounded-xl bg-[#27272D] text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 rounded-xl bg-[#434347] text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -172,7 +172,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 value={nameAr}
                 onChange={(e) => setNameAr(e.target.value)}
                 placeholder="مثال: وجبة شاورما عربي فراخ"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               />
             </div>
 
@@ -184,7 +184,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 id="item-category"
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id}>
@@ -205,19 +205,19 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="مثال: أرز + تومية + مخلل + بطاطس"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
               />
             </div>
 
             {/* Dish Photo Editor */}
             <div className="sm:col-span-2 space-y-2.5 pt-2 border-t border-white/[0.08]">
               <label htmlFor="item-image-url" className="flex items-center gap-1.5 text-xs font-bold text-zinc-300">
-                <ImageIcon className="w-4 h-4 text-[#F5A61C]" />
+                <ImageIcon className="w-4 h-4 text-[#D8A446]" />
                 <span>صورة المنتج</span>
               </label>
 
               <div className="flex items-start gap-3">
-                <div className="w-20 h-14 rounded-xl overflow-hidden bg-[#151518] border border-white/10 shrink-0 flex items-center justify-center">
+                <div className="w-20 h-14 rounded-xl overflow-hidden bg-[#262628] border border-white/10 shrink-0 flex items-center justify-center">
                   {imageUrl && !previewFailed ? (
                     <img
                       src={imageUrl}
@@ -227,7 +227,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <UtensilsCrossed className="w-5 h-5 text-[#F5A61C]/60" />
+                    <UtensilsCrossed className="w-5 h-5 text-[#D8A446]/60" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0 space-y-2">
@@ -242,7 +242,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                       setPreviewFailed(false);
                     }}
                     placeholder="https://... أو اختر من الصور الجاهزة أدناه"
-                    className="w-full px-3 py-2 rounded-xl bg-[#151518] border border-white/10 text-xs text-white focus:outline-none focus:border-[#F5A61C]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#262628] border border-white/10 text-xs text-white focus:outline-none focus:border-[#D8A446]"
                   />
                   <div className="flex flex-wrap gap-1.5">
                     {PRESET_DISH_IMAGES.map((preset) => (
@@ -255,8 +255,8 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                         }}
                         className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                           imageUrl === preset.url
-                            ? 'bg-[#F5A61C] text-[#141416]'
-                            : 'bg-[#27272D] text-zinc-300 hover:text-white'
+                            ? 'bg-[#D8A446] text-[#1F1F20]'
+                            : 'bg-[#434347] text-zinc-300 hover:text-white'
                         }`}
                       >
                         {preset.label}
@@ -281,7 +281,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 <button
                   type="button"
                   onClick={handleAddVariant}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#27272D] hover:bg-[#32323A] text-xs font-bold text-[#F5A61C] whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#434347] hover:bg-[#545458] text-xs font-bold text-[#D8A446] whitespace-nowrap cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>إضافة حجم</span>
@@ -303,7 +303,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                       value={variant.label}
                       onChange={(e) => handleVariantChange(idx, 'label', e.target.value)}
                       placeholder="الحجم/النوع (سوري، L)"
-                      className="w-full px-3 py-2 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
                     />
                   </div>
 
@@ -320,7 +320,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                       value={Number.isNaN(variant.price) ? '' : variant.price}
                       onChange={(e) => handleVariantChange(idx, 'price', e.target.value)}
                       placeholder="السعر"
-                      className="w-full px-3 py-2 rounded-xl bg-[#151518] border border-white/10 text-sm text-[#F5A61C] font-bold tabular-nums focus:outline-none focus:border-[#F5A61C]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#262628] border border-white/10 text-sm text-[#D8A446] font-bold tabular-nums focus:outline-none focus:border-[#D8A446]"
                     />
                   </div>
 
@@ -343,7 +343,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                         handleVariantChange(idx, 'originalPrice', e.target.value)
                       }
                       placeholder="قبل الخصم"
-                      className="w-full px-3 py-2 rounded-xl bg-[#151518] border border-white/10 text-xs sm:text-sm text-zinc-400 tabular-nums focus:outline-none focus:border-[#F5A61C]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#262628] border border-white/10 text-xs sm:text-sm text-zinc-400 tabular-nums focus:outline-none focus:border-[#D8A446]"
                     />
                   </div>
 
@@ -369,7 +369,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 type="checkbox"
                 checked={isAvailable}
                 onChange={(e) => setIsAvailable(e.target.checked)}
-                className="w-4 h-4 accent-[#F5A61C] rounded"
+                className="w-4 h-4 accent-[#D8A446] rounded"
               />
               <span>متوفر حالياً في المنيو</span>
             </label>
@@ -379,7 +379,7 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
                 type="checkbox"
                 checked={isFeatured}
                 onChange={(e) => setIsFeatured(e.target.checked)}
-                className="w-4 h-4 accent-[#F5A61C] rounded"
+                className="w-4 h-4 accent-[#D8A446] rounded"
               />
               <span>عرض في قسم الأكثر طلباً</span>
             </label>
@@ -390,14 +390,14 @@ export const ItemEditorModal: React.FC<ItemEditorModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl bg-[#27272D] hover:bg-[#32323A] text-sm font-bold text-zinc-200 transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-[#434347] hover:bg-[#545458] text-sm font-bold text-zinc-200 transition-colors cursor-pointer"
             >
               إلغاء
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-6 py-2.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] disabled:opacity-60 text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+              className="px-6 py-2.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] disabled:opacity-60 text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
             >
               {saving ? 'جاري الحفظ...' : 'حفظ التغييرات'}
             </button>

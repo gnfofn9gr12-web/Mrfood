@@ -29,8 +29,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         aria-label="تثبيت تطبيق مطعم مستر فود على جهازك"
         className={
           variant === 'header'
-            ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#202024] hover:bg-[#2A2A31] border border-white/10 text-zinc-200 hover:text-[#F5A61C] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer'
-            : 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D1D21] hover:bg-[#26262C] border border-white/10 text-xs font-bold text-[#F5A61C] transition-colors whitespace-nowrap cursor-pointer'
+            ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#363639] hover:bg-[#454549] border border-white/10 text-zinc-200 hover:text-[#D8A446] text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer'
+            : 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#313134] hover:bg-[#434347] border border-white/10 text-xs font-bold text-[#D8A446] transition-colors whitespace-nowrap cursor-pointer'
         }
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
@@ -51,10 +51,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             onClick={() => setShowIOSGuide(false)}
             aria-hidden="true"
           />
-          <div className="relative z-10 w-full max-w-sm bg-[#1B1B1F] border border-white/10 rounded-2xl p-6 space-y-5 shadow-2xl">
+          <div className="relative z-10 w-full max-w-sm bg-[#313134] border border-white/10 rounded-2xl p-6 space-y-5 shadow-2xl">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F5A61C]/15 text-[#F5A61C] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#D8A446]/15 text-[#D8A446] flex items-center justify-center shrink-0">
                   <Smartphone className="w-5 h-5" />
                 </div>
                 <div>
@@ -70,7 +70,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
                 aria-label="إغلاق تعليمات التثبيت"
-                className="w-8 h-8 rounded-lg bg-[#26262C] text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer"
+                className="w-8 h-8 rounded-lg bg-[#434347] text-zinc-300 hover:text-white flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -78,17 +78,17 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
             <ol className="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
               <li className="flex items-start gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#F5A61C] text-[#141416] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-[#D8A446] text-[#1F1F20] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                   1
                 </span>
                 <span>
                   اضغط على زر المشاركة{' '}
-                  <Share className="inline w-4 h-4 text-[#F5A61C] mx-0.5 align-text-bottom" />{' '}
+                  <Share className="inline w-4 h-4 text-[#D8A446] mx-0.5 align-text-bottom" />{' '}
                   في شريط متصفح Safari بالأسفل.
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <span className="w-6 h-6 rounded-full bg-[#F5A61C] text-[#141416] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-[#D8A446] text-[#1F1F20] text-xs font-black flex items-center justify-center shrink-0 mt-0.5">
                   2
                 </span>
                 <span>
@@ -100,7 +100,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
             <button
               type="button"
               onClick={() => setShowIOSGuide(false)}
-              className="w-full py-2.5 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-xs font-extrabold transition-colors cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-xs font-extrabold transition-colors cursor-pointer"
             >
               فهمت
             </button>
@@ -118,7 +118,7 @@ export const OfflineIndicator: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#202024] border border-amber-500/40 text-amber-200 text-xs font-bold shadow-2xl flex items-center gap-2 whitespace-nowrap"
+      className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#363639] border border-amber-500/40 text-amber-200 text-xs font-bold shadow-2xl flex items-center gap-2 whitespace-nowrap"
     >
       <WifiOff className="w-4 h-4 text-amber-400 shrink-0" />
       <span>أنت غير متصل بالإنترنت — تتصفح النسخة المحفوظة من المنيو</span>

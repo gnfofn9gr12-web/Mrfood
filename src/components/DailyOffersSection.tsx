@@ -41,7 +41,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <Flame className="w-5 h-5 text-[#F5A61C] shrink-0" aria-hidden="true" />
+              <Flame className="w-5 h-5 text-[#D8A446] shrink-0" aria-hidden="true" />
               <h2 className="text-2xl sm:text-3xl font-black text-white text-balance">
                 عروض اليوم والـ Combo
               </h2>
@@ -56,8 +56,8 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
         </div>
 
         {/* Primary Featured Combo Banner */}
-        <article className="bg-[#202024] border border-[#F5A61C]/30 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[250px] bg-[#18181B] overflow-hidden">
+        <article className="bg-[#363639] border border-[#D8A446]/30 rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:min-h-[250px] bg-[#2B2B2D] overflow-hidden">
             {featuredOffer.imageUrl && !failedImages[featuredOffer.id] ? (
               <img
                 src={featuredOffer.imageUrl}
@@ -69,18 +69,18 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#232328] to-[#17171A]">
-                <UtensilsCrossed className="w-10 h-10 text-[#F5A61C]/70" />
+              <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#3A3A3D] to-[#2B2B2D]">
+                <UtensilsCrossed className="w-10 h-10 text-[#D8A446]/70" />
               </div>
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#202024]/75 via-transparent to-transparent lg:bg-gradient-to-l lg:from-[#202024]/45 lg:via-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#363639]/75 via-transparent to-transparent lg:bg-gradient-to-l lg:from-[#363639]/45 lg:via-transparent pointer-events-none" />
           </div>
 
           <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-bold">
                 {featuredOffer.badgeText && (
-                  <span className="text-[#F5A61C]">{featuredOffer.badgeText}</span>
+                  <span className="text-[#D8A446]">{featuredOffer.badgeText}</span>
                 )}
                 {featuredOffer.badgeText && featuredDiscount !== null && (
                   <span className="text-zinc-600" aria-hidden="true">
@@ -107,7 +107,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
 
             <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/[0.08]">
               <div className="flex items-baseline gap-3 tabular-nums">
-                <span className="text-2xl sm:text-3xl font-black text-[#F5A61C]">
+                <span className="text-2xl sm:text-3xl font-black text-[#D8A446]">
                   {featuredOffer.offerPrice} ج.م
                 </span>
                 {featuredOffer.originalPrice > featuredOffer.offerPrice && (
@@ -121,7 +121,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
                 type="button"
                 onClick={() => handleAdd(featuredOffer)}
                 aria-label={`أضف عرض ${featuredOffer.titleAr} للسلة`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-sm font-extrabold transition-colors whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-sm font-extrabold transition-colors whitespace-nowrap cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>أضف العرض للسلة</span>
@@ -138,9 +138,9 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
               return (
                 <article
                   key={offer.id}
-                  className="bg-[#202024] border border-white/[0.08] hover:border-[#F5A61C]/35 rounded-2xl p-3.5 sm:p-4 flex items-center gap-4 transition-colors"
+                  className="bg-[#363639] border border-white/[0.08] hover:border-[#D8A446]/35 rounded-2xl p-3.5 sm:p-4 flex items-center gap-4 transition-colors"
                 >
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#18181B] shrink-0 flex items-center justify-center">
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#2B2B2D] shrink-0 flex items-center justify-center">
                     {offer.imageUrl && !failedImages[offer.id] ? (
                       <img
                         src={offer.imageUrl}
@@ -153,7 +153,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <UtensilsCrossed className="w-7 h-7 text-[#F5A61C]/65" />
+                      <UtensilsCrossed className="w-7 h-7 text-[#D8A446]/65" />
                     )}
                   </div>
 
@@ -161,7 +161,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
                     <div className="space-y-1 min-w-0">
                       <div className="flex items-center gap-2 text-xs font-bold">
                         {offer.badgeText && (
-                          <span className="text-[#F5A61C] truncate">{offer.badgeText}</span>
+                          <span className="text-[#D8A446] truncate">{offer.badgeText}</span>
                         )}
                         {pct !== null && (
                           <span className="text-red-400 tabular-nums shrink-0">
@@ -181,7 +181,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
 
                     <div className="flex items-center justify-between gap-2 pt-1">
                       <div className="flex items-baseline gap-2 tabular-nums">
-                        <span className="text-base sm:text-lg font-black text-[#F5A61C]">
+                        <span className="text-base sm:text-lg font-black text-[#D8A446]">
                           {offer.offerPrice} ج.م
                         </span>
                         {offer.originalPrice > offer.offerPrice && (
@@ -195,7 +195,7 @@ export const DailyOffersSection: React.FC<DailyOffersSectionProps> = ({
                         type="button"
                         onClick={() => handleAdd(offer)}
                         aria-label={`أضف عرض ${offer.titleAr} للسلة`}
-                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#2B2B33] hover:bg-[#F5A61C] text-white hover:text-[#141416] text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#47474B] hover:bg-[#D8A446] text-white hover:text-[#1F1F20] text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>أضف</span>

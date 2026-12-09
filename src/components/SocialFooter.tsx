@@ -70,17 +70,19 @@ export const SocialFooter: React.FC<SocialFooterProps> = ({
   return (
     <footer
       id="contact-footer"
-      className="bg-[#121214] border-t border-white/[0.08] pt-14 pb-10"
+      className="bg-[#242426] border-t border-white/[0.08] pt-14 pb-10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
           {/* Brand & Address Column */}
           <div className="lg:col-span-5 space-y-5">
             <div className="flex items-center gap-4">
-              <BrandLogo size="md" />
+              <div className="p-2 rounded-2xl bg-[#737373] border border-[#D8A446]/40 shrink-0">
+                <BrandLogo size="md" />
+              </div>
               <div>
                 <h2 className="text-xl font-black text-white">{settings.nameAr}</h2>
-                <p className="font-latin text-xs font-bold tracking-[0.18em] text-[#F5A61C] mt-0.5">
+                <p className="font-latin text-xs font-bold tracking-[0.18em] text-[#D8A446] mt-0.5">
                   {settings.nameEn} · {settings.tagline}
                 </p>
               </div>
@@ -88,19 +90,19 @@ export const SocialFooter: React.FC<SocialFooterProps> = ({
 
             <div className="space-y-2.5 text-sm text-zinc-300">
               <p className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#F5A61C] shrink-0 mt-1" />
+                <MapPin className="w-4 h-4 text-[#D8A446] shrink-0 mt-1" />
                 <span>{settings.address}</span>
               </p>
               <p className="flex items-center gap-2.5">
-                <Clock className="w-4 h-4 text-[#F5A61C] shrink-0" />
+                <Clock className="w-4 h-4 text-[#D8A446] shrink-0" />
                 <span>{settings.workingHours}</span>
               </p>
               {settings.phone && (
                 <p className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#F5A61C] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#D8A446] shrink-0" />
                   <a
                     href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                    className="hover:text-[#F5A61C] transition-colors font-bold tabular-nums"
+                    className="hover:text-[#D8A446] transition-colors font-bold tabular-nums"
                     dir="ltr"
                   >
                     {settings.phone}
@@ -116,9 +118,9 @@ export const SocialFooter: React.FC<SocialFooterProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="footer-maps-link"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D1D21] hover:bg-[#26262C] border border-white/10 text-xs font-bold text-white hover:text-[#F5A61C] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#313134] hover:bg-[#434347] border border-white/10 text-xs font-bold text-white hover:text-[#D8A446] transition-colors whitespace-nowrap"
                 >
-                  <Navigation className="w-3.5 h-3.5 text-[#F5A61C]" />
+                  <Navigation className="w-3.5 h-3.5 text-[#D8A446]" />
                   <span>الاتجاهات على خرائط جوجل</span>
                 </a>
               )}
@@ -145,9 +147,9 @@ export const SocialFooter: React.FC<SocialFooterProps> = ({
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid={`social-link-${channel.id}`}
-                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#1D1D21] border border-white/[0.08] hover:border-[#F5A61C]/50 transition-colors"
+                  className="flex items-center gap-3.5 p-4 rounded-2xl bg-[#313134] border border-white/[0.08] hover:border-[#D8A446]/50 transition-colors"
                 >
-                  <div className="w-11 h-11 rounded-xl bg-[#27272D] flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#434347] flex items-center justify-center shrink-0">
                     {channel.icon}
                   </div>
                   <div className="min-w-0">
@@ -170,7 +172,7 @@ export const SocialFooter: React.FC<SocialFooterProps> = ({
           <button
             type="button"
             onClick={onOpenAdmin}
-            className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-[#F5A61C] transition-colors font-semibold cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-[#D8A446] transition-colors font-semibold cursor-pointer"
           >
             <Settings className="w-3.5 h-3.5" />
             <span>إدارة المنيو (لوحة المدير)</span>

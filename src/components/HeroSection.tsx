@@ -52,11 +52,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Text & Brand Column */}
           <div className="lg:col-span-6 min-w-0 flex flex-col justify-center space-y-6">
             <div className="flex items-center gap-3.5 min-w-0">
-              <div className="p-2 sm:p-2.5 rounded-2xl bg-[#202024] border border-white/[0.08] shrink-0">
+              <div className="p-2 sm:p-2.5 rounded-2xl bg-[#737373] border border-[#D8A446]/45 shadow-md shrink-0">
                 <BrandLogo size="md" />
               </div>
               <div className="min-w-0">
-                <p className="font-latin text-sm font-bold tracking-[0.18em] text-[#F5A61C] truncate">
+                <p className="font-latin text-sm font-bold tracking-[0.18em] text-[#D8A446] truncate">
                   {settings.nameEn}
                 </p>
                 <p className="font-latin text-xs tracking-[0.12em] text-zinc-400 mt-0.5 truncate">
@@ -69,7 +69,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <h1 className="text-3xl sm:text-5xl font-black text-white leading-[1.18] text-balance">
                 {settings.nameAr}
                 {settings.heroSubtitle && (
-                  <span className="block text-[#F5A61C] mt-1">
+                  <span className="block text-[#D8A446] mt-1">
                     {settings.heroSubtitle}
                   </span>
                 )}
@@ -97,14 +97,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-4 h-4 text-[#F5A61C] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#D8A446] shrink-0" />
                 <span>{settings.address}</span>
               </span>
               <span className="hidden sm:inline text-zinc-600" aria-hidden="true">
                 ·
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-[#F5A61C] shrink-0" />
+                <Clock className="w-4 h-4 text-[#D8A446] shrink-0" />
                 <span>{settings.workingHours}</span>
               </span>
             </div>
@@ -113,7 +113,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href="#menu-catalog"
-                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] font-extrabold text-sm transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] font-extrabold text-sm transition-colors whitespace-nowrap"
               >
                 <span>تصفح المنيو الآن</span>
                 <ArrowDown className="w-4 h-4" />
@@ -124,7 +124,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#202024] hover:bg-[#28282E] border border-white/10 text-white font-bold text-sm transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#363639] hover:bg-[#454549] border border-white/10 text-white font-bold text-sm transition-colors whitespace-nowrap"
                 >
                   <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                   <span>اطلب عبر واتساب</span>
@@ -134,10 +134,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {settings.phone && (
                 <a
                   href={`tel:${settings.phone.replace(/\s+/g, '')}`}
-                  className="inline-flex items-center justify-center gap-2 px-3 py-3 text-sm font-bold text-zinc-300 hover:text-[#F5A61C] transition-colors whitespace-nowrap tabular-nums"
+                  className="inline-flex items-center justify-center gap-2 px-3 py-3 text-sm font-bold text-zinc-300 hover:text-[#D8A446] transition-colors whitespace-nowrap tabular-nums"
                   dir="ltr"
                 >
-                  <Phone className="w-4 h-4 text-[#F5A61C]" />
+                  <Phone className="w-4 h-4 text-[#D8A446]" />
                   <span>{settings.phone}</span>
                 </a>
               )}
@@ -186,7 +186,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {/* Showcase Photography Column */}
           <div className="lg:col-span-6 min-w-0">
-            <div className="relative h-64 sm:h-96 lg:h-full min-h-[260px] sm:min-h-[320px] rounded-2xl overflow-hidden bg-[#202024] border border-white/[0.08]">
+            <div className="relative h-64 sm:h-96 lg:h-full min-h-[260px] sm:min-h-[320px] rounded-2xl overflow-hidden bg-[#363639] border border-white/[0.08]">
               {!heroImgFailed ? (
                 <img
                   src={activeHeroImage}
@@ -196,22 +196,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#232328] to-[#17171A] text-zinc-400">
-                  <UtensilsCrossed className="w-12 h-12 text-[#F5A61C]" />
+                <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#3A3A3D] to-[#2B2B2D] text-zinc-400">
+                  <UtensilsCrossed className="w-12 h-12 text-[#D8A446]" />
                   <span className="font-bold text-white">{settings.nameAr}</span>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#161618]/85 via-[#161618]/15 to-transparent pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2B2B2D]/85 via-[#2B2B2D]/15 to-transparent pointer-events-none" />
               <div className="absolute bottom-4 right-4 left-4 flex items-end justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#F5A61C]">
+                  <p className="text-xs font-semibold text-[#D8A446]">
                     الأكثر طلباً في مستر فود
                   </p>
                   <p className="text-base sm:text-lg font-extrabold text-white mt-0.5 truncate">
                     {heroDishName}
                   </p>
                 </div>
-                <span className="font-latin text-base sm:text-lg font-extrabold text-[#F5A61C] tabular-nums whitespace-nowrap shrink-0">
+                <span className="font-latin text-base sm:text-lg font-extrabold text-[#D8A446] tabular-nums whitespace-nowrap shrink-0">
                   {heroDishPrice} ج.م
                 </span>
               </div>
@@ -222,7 +222,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         {/* Full-Width Restaurant Summary Strip */}
         <div className="mt-10 pt-8 border-t border-white/[0.08] grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="min-w-0">
-            <p className="text-2xl font-black text-[#F5A61C] tabular-nums">
+            <p className="text-2xl font-black text-[#D8A446] tabular-nums">
               {totalItemsCount}+ صنف
             </p>
             <p className="text-sm text-zinc-400 mt-1">

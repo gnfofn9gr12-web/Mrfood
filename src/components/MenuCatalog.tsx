@@ -51,9 +51,9 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
   const canCustomize = item.categoryId !== 'addons' && item.categoryId !== 'drinks';
 
   return (
-    <article className="group min-w-0 bg-[#202024] border border-white/[0.08] hover:border-[#F5A61C]/35 rounded-2xl overflow-hidden flex flex-row md:flex-col transition-colors">
+    <article className="group min-w-0 bg-[#363639] border border-white/[0.08] hover:border-[#D8A446]/35 rounded-2xl overflow-hidden flex flex-row md:flex-col transition-colors">
       {/* Product Photo: Compact Square Thumbnail on Mobile, Wide 16:10 Header on Desktop */}
-      <div className="relative w-26 sm:w-32 md:w-full self-stretch md:self-auto md:aspect-[16/10] bg-[#18181B] overflow-hidden shrink-0">
+      <div className="relative w-26 sm:w-32 md:w-full self-stretch md:self-auto md:aspect-[16/10] bg-[#2B2B2D] overflow-hidden shrink-0">
         {item.imageUrl && !imgFailed ? (
           <img
             src={item.imageUrl}
@@ -64,11 +64,11 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="w-full h-full min-h-[104px] flex items-center justify-center bg-gradient-to-br from-[#232328] to-[#17171A] text-zinc-500">
-            <UtensilsCrossed className="w-7 h-7 md:w-9 md:h-9 text-[#F5A61C]/65" />
+          <div className="w-full h-full min-h-[104px] flex items-center justify-center bg-gradient-to-br from-[#3A3A3D] to-[#2B2B2D] text-zinc-500">
+            <UtensilsCrossed className="w-7 h-7 md:w-9 md:h-9 text-[#D8A446]/65" />
           </div>
         )}
-        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#202024]/70 via-transparent to-transparent pointer-events-none" />
+        <div className="hidden md:block absolute inset-0 bg-gradient-to-t from-[#363639]/70 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* Card Content */}
@@ -79,7 +79,7 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
               {item.nameAr}
             </h4>
             <div className="flex flex-col items-end shrink-0 tabular-nums">
-              <span className="text-sm sm:text-base font-black text-[#F5A61C] whitespace-nowrap">
+              <span className="text-sm sm:text-base font-black text-[#D8A446] whitespace-nowrap">
                 {activeVariant.price} ج.م
               </span>
               {discountPct !== null && activeVariant.originalPrice && (
@@ -121,8 +121,8 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
                     aria-pressed={isSelected}
                     className={`px-2.5 py-1 md:px-3 md:py-1.5 rounded-lg text-[11px] md:text-xs font-bold transition-colors whitespace-nowrap tabular-nums cursor-pointer ${
                       isSelected
-                        ? 'bg-[#F5A61C] text-[#141416]'
-                        : 'bg-[#161618] text-zinc-300 border border-white/10 hover:border-[#F5A61C]/40'
+                        ? 'bg-[#D8A446] text-[#1F1F20]'
+                        : 'bg-[#2B2B2D] text-zinc-300 border border-white/10 hover:border-[#D8A446]/40'
                     }`}
                   >
                     {variant.label} · {variant.price}
@@ -138,7 +138,7 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
                 type="button"
                 onClick={() => onCustomizeItem(item, safeIdx)}
                 aria-label={`تخصيص ${item.nameAr}`}
-                className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-zinc-400 hover:text-[#F5A61C] transition-colors whitespace-nowrap py-1 cursor-pointer"
+                className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-bold text-zinc-400 hover:text-[#D8A446] transition-colors whitespace-nowrap py-1 cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" />
                 <span>تخصيص</span>
@@ -154,12 +154,12 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
             )}
 
             {cartEntry ? (
-              <div className="inline-flex items-center gap-1.5 bg-[#161618] border border-[#F5A61C]/40 rounded-xl p-0.5 sm:p-1 shrink-0">
+              <div className="inline-flex items-center gap-1.5 bg-[#2B2B2D] border border-[#D8A446]/40 rounded-xl p-0.5 sm:p-1 shrink-0">
                 <button
                   type="button"
                   onClick={() => onUpdateCartQty(cartKey, 1)}
                   aria-label={`زيادة كمية ${item.nameAr}`}
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#F5A61C] text-[#141416] flex items-center justify-center hover:bg-[#E0920D] transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#D8A446] text-[#1F1F20] flex items-center justify-center hover:bg-[#C49033] transition-colors cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
@@ -170,7 +170,7 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
                   type="button"
                   onClick={() => onUpdateCartQty(cartKey, -1)}
                   aria-label={`تقليل كمية ${item.nameAr}`}
-                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#28282E] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 transition-colors cursor-pointer"
+                  className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#454549] text-zinc-200 flex items-center justify-center hover:bg-zinc-700 transition-colors cursor-pointer"
                 >
                   <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 </button>
@@ -182,7 +182,7 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
                   onAddToCart(item, activeVariant.label, activeVariant.price)
                 }
                 aria-label={`أضف ${item.nameAr} (${activeVariant.label}) إلى السلة`}
-                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#F5A61C] md:bg-[#28282E] hover:bg-[#F5A61C] text-[#141416] md:text-white hover:text-[#141416] text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-[#D8A446] md:bg-[#454549] hover:bg-[#D8A446] text-[#1F1F20] md:text-white hover:text-[#1F1F20] text-xs font-extrabold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span className="hidden sm:inline">أضف للسلة</span>
@@ -261,7 +261,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="ابحث... شاورما، فتة، كريب، كبدة"
-              className="w-full pr-10 pl-9 py-2.5 rounded-xl bg-[#202024] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#F5A61C] transition-colors"
+              className="w-full pr-10 pl-9 py-2.5 rounded-xl bg-[#363639] border border-white/10 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#D8A446] transition-colors"
             />
             {searchQuery && (
               <button
@@ -277,7 +277,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
         </div>
 
         {/* Sticky Horizontal Category Bar (stays pinned under Header while scrolling) */}
-        <div className="sticky top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 mb-7 bg-[#161618]/95 backdrop-blur-md border-b border-white/[0.08]">
+        <div className="sticky top-16 z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-2.5 mb-7 bg-[#2B2B2D]/95 backdrop-blur-md border-b border-white/[0.08]">
           <div
             role="tablist"
             aria-label="أقسام المنيو"
@@ -290,8 +290,8 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
               onClick={() => setSelectedCategory('all')}
               className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedCategory === 'all'
-                  ? 'bg-[#F5A61C] text-[#141416]'
-                  : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+                  ? 'bg-[#D8A446] text-[#1F1F20]'
+                  : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
               }`}
             >
               كل الأقسام
@@ -308,8 +308,8 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     isActive
-                      ? 'bg-[#F5A61C] text-[#141416]'
-                      : 'bg-[#202024] text-zinc-300 hover:text-white border border-white/[0.08]'
+                      ? 'bg-[#D8A446] text-[#1F1F20]'
+                      : 'bg-[#363639] text-zinc-300 hover:text-white border border-white/[0.08]'
                   }`}
                 >
                   {cat.nameAr}
@@ -321,7 +321,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
 
         {/* Grouped Menu Sections */}
         {groupedSections.length === 0 ? (
-          <div className="bg-[#202024] border border-white/[0.08] rounded-2xl p-12 text-center space-y-3">
+          <div className="bg-[#363639] border border-white/[0.08] rounded-2xl p-12 text-center space-y-3">
             <p className="text-lg font-bold text-white">لا توجد أصناف مطابقة لبحثك</p>
             <p className="text-sm text-zinc-400">
               جرب كتابة كلمة أخرى أو استعرض جميع أقسام المنيو.
@@ -332,7 +332,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
                 setSearchQuery('');
                 setSelectedCategory('all');
               }}
-              className="mt-2 inline-flex items-center px-5 py-2.5 rounded-xl bg-[#F5A61C] text-[#141416] text-sm font-extrabold hover:bg-[#E0920D] transition-colors cursor-pointer"
+              className="mt-2 inline-flex items-center px-5 py-2.5 rounded-xl bg-[#D8A446] text-[#1F1F20] text-sm font-extrabold hover:bg-[#C49033] transition-colors cursor-pointer"
             >
               عرض كل المنيو
             </button>
@@ -351,7 +351,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
                     </span>
                   </div>
                   {category.subtitle && (
-                    <p className="text-xs sm:text-sm font-medium text-[#F5A61C]">
+                    <p className="text-xs sm:text-sm font-medium text-[#D8A446]">
                       {category.subtitle}
                     </p>
                   )}

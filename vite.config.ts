@@ -19,8 +19,8 @@ export default defineConfig(() => {
           short_name: 'مستر فود',
           description:
             'المنيو الإلكتروني لمطعم مستر فود بالمحمودية — شاورما عربي، فتة، ماريا، كريب، وجبات غربي، كبدة بالردة ومشروبات باردة مع الطلب السريع عبر واتساب.',
-          theme_color: '#161618',
-          background_color: '#161618',
+          theme_color: '#2B2B2D',
+          background_color: '#2B2B2D',
           display: 'standalone',
           orientation: 'portrait-primary',
           scope: '/',

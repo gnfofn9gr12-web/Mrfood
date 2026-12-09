@@ -38,7 +38,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
           </div>
           <a
             href="#menu-catalog"
-            className="text-sm font-bold text-[#F5A61C] hover:underline whitespace-nowrap"
+            className="text-sm font-bold text-[#D8A446] hover:underline whitespace-nowrap"
           >
             عرض جميع الأقسام ←
           </a>
@@ -62,9 +62,9 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
             return (
               <article
                 key={item.id}
-                className="group bg-[#202024] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-row sm:flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#F5A61C]/35"
+                className="group bg-[#363639] border border-white/[0.08] rounded-2xl overflow-hidden flex flex-row sm:flex-col transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#D8A446]/35"
               >
-                <div className="relative w-28 sm:w-full self-stretch sm:self-auto sm:aspect-[4/3] bg-[#18181B] overflow-hidden shrink-0">
+                <div className="relative w-28 sm:w-full self-stretch sm:self-auto sm:aspect-[4/3] bg-[#2B2B2D] overflow-hidden shrink-0">
                   {!failedImages[item.id] ? (
                     <img
                       src={imgSrc}
@@ -78,10 +78,10 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-zinc-500">
-                      <UtensilsCrossed className="w-8 h-8 sm:w-10 sm:h-10 text-[#F5A61C]/70" />
+                      <UtensilsCrossed className="w-8 h-8 sm:w-10 sm:h-10 text-[#D8A446]/70" />
                     </div>
                   )}
-                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#202024]/70 via-transparent to-transparent pointer-events-none" />
+                  <div className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#363639]/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
                 <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-3 sm:gap-4 min-w-0">
@@ -122,7 +122,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                           يبدأ من
                         </span>
                       )}
-                      <span className="text-base sm:text-lg font-black text-[#F5A61C]">
+                      <span className="text-base sm:text-lg font-black text-[#D8A446]">
                         {minPrice} ج.م
                       </span>
                       {discountPct !== null && defaultVariant?.originalPrice && (
@@ -137,7 +137,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                         type="button"
                         onClick={() => onCustomizeItem(item, 0)}
                         aria-label={`تخصيص ${item.nameAr}`}
-                        className="p-2 rounded-xl bg-[#161618] border border-white/10 hover:border-[#F5A61C]/50 text-zinc-300 hover:text-[#F5A61C] transition-colors cursor-pointer"
+                        className="p-2 rounded-xl bg-[#2B2B2D] border border-white/10 hover:border-[#D8A446]/50 text-zinc-300 hover:text-[#D8A446] transition-colors cursor-pointer"
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
                       </button>
@@ -148,7 +148,7 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                           onAddToCart(item, defaultVariant.label, defaultVariant.price)
                         }
                         aria-label={`أضف ${item.nameAr} (${defaultVariant.label}) إلى السلة`}
-                        className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] text-[#141416] text-xs font-extrabold transition-colors whitespace-nowrap cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 sm:px-4 py-2 rounded-xl bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20] text-xs font-extrabold transition-colors whitespace-nowrap cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         <span className="hidden sm:inline">أضف للطلب</span>

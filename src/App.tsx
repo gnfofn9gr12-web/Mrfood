@@ -439,7 +439,7 @@ function AppContent() {
     items[0];
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#161618] text-[#F5F5F7] flex flex-col overflow-x-clip">
+    <div dir="rtl" className="min-h-screen bg-[#2B2B2D] text-[#FAFAFA] flex flex-col overflow-x-clip">
       <Header
         settings={settings}
         activeView={activeView}
@@ -527,7 +527,7 @@ function AppContent() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#F5A61C] text-[#141416] font-extrabold text-sm shadow-xl cursor-pointer"
+              className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-[#D8A446] text-[#1F1F20] font-extrabold text-sm shadow-xl cursor-pointer"
             >
               <span className="inline-flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4" />

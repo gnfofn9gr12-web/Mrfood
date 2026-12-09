@@ -18,7 +18,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   tagline = 'GOOD FOOD & GOOD MOOD',
 }) => {
   const dimensions =
-    size === 'sm' ? 'w-10 h-10' : size === 'lg' ? 'w-28 h-28' : 'w-16 h-16';
+    size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-28 h-28' : 'w-16 h-16';
 
   return (
     <div className="inline-flex flex-col items-center select-none">
@@ -32,21 +32,21 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         {/* Golden Royal Crown */}
         <path
           d="M36 39L30 19L45 30L60 10L75 30L90 19L84 39H36Z"
-          stroke="#F5A61C"
+          stroke="#D8A446"
           strokeWidth="2.8"
           strokeLinejoin="round"
         />
         <path
           d="M39 39L51 22L60 39L69 22L81 39"
-          stroke="#F5A61C"
+          stroke="#D8A446"
           strokeWidth="2.2"
           strokeLinejoin="round"
         />
-        <line x1="35" y1="43" x2="85" y2="43" stroke="#F5A61C" strokeWidth="3.2" strokeLinecap="round" />
+        <line x1="35" y1="43" x2="85" y2="43" stroke="#D8A446" strokeWidth="3.2" strokeLinecap="round" />
         {/* Crown accents */}
-        <circle cx="60" cy="6.5" r="2.2" fill="#F5A61C" />
-        <circle cx="48" cy="17" r="1.7" fill="#F5A61C" />
-        <circle cx="72" cy="17" r="1.7" fill="#F5A61C" />
+        <circle cx="60" cy="6.5" r="2.2" fill="#D8A446" />
+        <circle cx="48" cy="17" r="1.7" fill="#D8A446" />
+        <circle cx="72" cy="17" r="1.7" fill="#D8A446" />
 
         {/* Left Fork */}
         <path

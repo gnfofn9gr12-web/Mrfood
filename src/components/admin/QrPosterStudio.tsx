@@ -29,7 +29,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       margin: 2,
       errorCorrectionLevel: 'H',
       color: {
-        dark: '#141416',
+        dark: '#1F1F20',
         light: '#FFFFFF',
       },
     })
@@ -68,7 +68,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       if (!ctx) return;
 
       // Dark charcoal backdrop
-      ctx.fillStyle = '#161618';
+      ctx.fillStyle = '#2B2B2D';
       ctx.fillRect(0, 0, W, H);
 
       // Subtle warm golden top glow
@@ -89,7 +89,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       ctx.textAlign = 'center';
 
       // Brand English name
-      ctx.fillStyle = '#F5A61C';
+      ctx.fillStyle = '#D8A446';
       ctx.font = '800 34px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(settings.nameEn || 'MR. FOOD', W / 2, 155);
 
@@ -105,7 +105,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
 
       // Optional table number label
       if (tableLabel.trim()) {
-        ctx.fillStyle = '#F5A61C';
+        ctx.fillStyle = '#D8A446';
         ctx.font = '800 32px "Cairo", sans-serif';
         ctx.fillText(tableLabel.trim(), W / 2, 375);
       }
@@ -136,12 +136,12 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       ctx.font = '900 46px "Cairo", sans-serif';
       ctx.fillText('امسح الكود لتصفح المنيو', W / 2, 1065);
 
-      ctx.fillStyle = '#F5A61C';
+      ctx.fillStyle = '#D8A446';
       ctx.font = '800 36px "Cairo", sans-serif';
       ctx.fillText('واطلب مباشرة عبر واتساب', W / 2, 1135);
 
       // Bottom footer bar
-      ctx.fillStyle = '#202024';
+      ctx.fillStyle = '#363639';
       ctx.beginPath();
       ctx.roundRect(96, 1210, W - 192, 130, 22);
       ctx.fill();
@@ -150,7 +150,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       ctx.font = '700 28px "Cairo", sans-serif';
       ctx.fillText(settings.address || '', W / 2, 1265);
 
-      ctx.fillStyle = '#F5A61C';
+      ctx.fillStyle = '#D8A446';
       ctx.font = '800 30px "Plus Jakarta Sans", sans-serif';
       const contactLine = [settings.whatsapp, settings.phone].filter(Boolean).join('   •   ');
       ctx.fillText(contactLine, W / 2, 1315);
@@ -167,9 +167,9 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Controls Column */}
-      <div className="lg:col-span-5 bg-[#202024] border border-white/[0.08] rounded-2xl p-6 space-y-5">
+      <div className="lg:col-span-5 bg-[#363639] border border-white/[0.08] rounded-2xl p-6 space-y-5">
         <div className="flex items-start gap-3">
-          <div className="w-11 h-11 rounded-xl bg-[#F5A61C]/15 text-[#F5A61C] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-xl bg-[#D8A446]/15 text-[#D8A446] flex items-center justify-center shrink-0">
             <QrCode className="w-5 h-5" />
           </div>
           <div>
@@ -194,7 +194,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
               value={menuUrl}
               onChange={(e) => setMenuUrl(e.target.value)}
               placeholder="https://..."
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-xs sm:text-sm text-white focus:outline-none focus:border-[#D8A446]"
             />
           </div>
 
@@ -209,7 +209,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
               value={tableLabel}
               onChange={(e) => setTableLabel(e.target.value)}
               placeholder="مثال: ترابيزة رقم 4 — أو اتركه فارغاً للتوصيل"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
             />
           </div>
         </div>
@@ -219,7 +219,7 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
             type="button"
             onClick={handleDownloadPoster}
             disabled={!qrDataUrl || downloading}
-            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] disabled:opacity-60 text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#D8A446] hover:bg-[#C49033] disabled:opacity-60 text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>{downloading ? 'جاري تجهيز البوستر...' : 'تحميل البوستر للطباعة (PNG)'}</span>
@@ -229,21 +229,21 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2A2A32] hover:bg-[#34343E] text-xs font-bold text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#454549] hover:bg-[#58585C] text-xs font-bold text-white transition-colors cursor-pointer"
             >
-              <Printer className="w-4 h-4 text-[#F5A61C]" />
+              <Printer className="w-4 h-4 text-[#D8A446]" />
               <span>طباعة الصفحة</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyUrl}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#2A2A32] hover:bg-[#34343E] text-xs font-bold text-white transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#454549] hover:bg-[#58585C] text-xs font-bold text-white transition-colors cursor-pointer"
             >
               {copied ? (
                 <Check className="w-4 h-4 text-emerald-400" />
               ) : (
-                <Copy className="w-4 h-4 text-[#F5A61C]" />
+                <Copy className="w-4 h-4 text-[#D8A446]" />
               )}
               <span>{copied ? 'تم نسخ الرابط' : 'نسخ رابط المنيو'}</span>
             </button>
@@ -255,13 +255,13 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
       <div className="lg:col-span-7 flex justify-center">
         <div
           id="qr-poster-preview"
-          className="w-full max-w-md bg-[#161618] border-2 border-[#F5A61C]/60 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl"
+          className="w-full max-w-md bg-[#2B2B2D] border-2 border-[#D8A446]/60 rounded-3xl p-6 sm:p-8 text-center space-y-5 shadow-2xl"
         >
           <div className="flex flex-col items-center gap-2">
-            <div className="p-2 rounded-2xl bg-[#202024] border border-[#F5A61C]/30">
+            <div className="p-2 rounded-2xl bg-[#363639] border border-[#D8A446]/30">
               <BrandLogo size="md" />
             </div>
-            <p className="font-latin text-xs font-extrabold tracking-[0.22em] text-[#F5A61C]">
+            <p className="font-latin text-xs font-extrabold tracking-[0.22em] text-[#D8A446]">
               {settings.nameEn}
             </p>
             <h4 className="text-2xl sm:text-3xl font-black text-white">
@@ -269,13 +269,13 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
             </h4>
             <p className="text-xs text-zinc-400">{settings.workingHours}</p>
             {tableLabel.trim() && (
-              <p className="text-sm font-extrabold text-[#F5A61C] pt-1">
+              <p className="text-sm font-extrabold text-[#D8A446] pt-1">
                 {tableLabel.trim()}
               </p>
             )}
           </div>
 
-          <div className="mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-white p-3.5 border-2 border-[#F5A61C]/50 flex items-center justify-center shadow-lg">
+          <div className="mx-auto w-56 h-56 sm:w-64 sm:h-64 rounded-2xl bg-white p-3.5 border-2 border-[#D8A446]/50 flex items-center justify-center shadow-lg">
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
@@ -289,19 +289,19 @@ export const QrPosterStudio: React.FC<QrPosterStudioProps> = ({ settings }) => {
 
           <div className="space-y-1">
             <p className="text-lg font-black text-white">امسح الكود لتصفح المنيو</p>
-            <p className="text-sm font-extrabold text-[#F5A61C]">
+            <p className="text-sm font-extrabold text-[#D8A446]">
               واطلب مباشرة عبر واتساب
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#202024] border border-white/[0.08] p-3.5 space-y-1.5 text-xs">
+          <div className="rounded-xl bg-[#363639] border border-white/[0.08] p-3.5 space-y-1.5 text-xs">
             {settings.address && (
               <p className="inline-flex items-center justify-center gap-1.5 text-zinc-300">
-                <MapPin className="w-3.5 h-3.5 text-[#F5A61C] shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#D8A446] shrink-0" />
                 <span>{settings.address}</span>
               </p>
             )}
-            <p className="font-latin font-extrabold text-[#F5A61C] tabular-nums" dir="ltr">
+            <p className="font-latin font-extrabold text-[#D8A446] tabular-nums" dir="ltr">
               {[settings.whatsapp, settings.phone].filter(Boolean).join(' · ')}
             </p>
           </div>

@@ -89,10 +89,10 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
       {/* Add Offer Form */}
       <form
         onSubmit={handleCreateOffer}
-        className="lg:col-span-5 bg-[#202024] border border-white/[0.08] rounded-2xl p-6 space-y-4"
+        className="lg:col-span-5 bg-[#363639] border border-white/[0.08] rounded-2xl p-6 space-y-4"
       >
         <div className="flex items-center gap-2">
-          <Flame className="w-5 h-5 text-[#F5A61C]" />
+          <Flame className="w-5 h-5 text-[#D8A446]" />
           <h3 className="text-lg font-extrabold text-white">إضافة عرض أو Combo جديد</h3>
         </div>
 
@@ -118,7 +118,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
             value={titleAr}
             onChange={(e) => setTitleAr(e.target.value)}
             placeholder="مثال: بوكس اللمة (3 شاورما + بطاطس + تومية)"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
           />
         </div>
 
@@ -133,7 +133,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="اذكر تفاصيل البوكس أو الوجبة المجمّعة..."
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
           />
         </div>
 
@@ -149,7 +149,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
               max={50000}
               value={originalPrice}
               onChange={(e) => setOriginalPrice(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-zinc-300 tabular-nums focus:outline-none focus:border-[#F5A61C]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-zinc-300 tabular-nums focus:outline-none focus:border-[#D8A446]"
             />
           </div>
 
@@ -164,7 +164,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
               max={50000}
               value={offerPrice}
               onChange={(e) => setOfferPrice(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-[#F5A61C] font-bold tabular-nums focus:outline-none focus:border-[#F5A61C]"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-[#D8A446] font-bold tabular-nums focus:outline-none focus:border-[#D8A446]"
             />
           </div>
         </div>
@@ -187,7 +187,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
             value={badgeText}
             onChange={(e) => setBadgeText(e.target.value)}
             placeholder="مثال: عرض اليوم، وفر أكثر"
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#151518] border border-white/10 text-sm text-white focus:outline-none focus:border-[#F5A61C]"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#262628] border border-white/10 text-sm text-white focus:outline-none focus:border-[#D8A446]"
           />
         </div>
 
@@ -203,7 +203,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
             placeholder="https://... أو اختر من الصور أدناه"
-            className="w-full px-3 py-2 rounded-xl bg-[#151518] border border-white/10 text-xs text-white focus:outline-none focus:border-[#F5A61C]"
+            className="w-full px-3 py-2 rounded-xl bg-[#262628] border border-white/10 text-xs text-white focus:outline-none focus:border-[#D8A446]"
           />
           <div className="flex flex-wrap gap-1.5">
             {PRESET_DISH_IMAGES.map((preset) => (
@@ -213,8 +213,8 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
                 onClick={() => setImageUrl(preset.url)}
                 className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                   imageUrl === preset.url
-                    ? 'bg-[#F5A61C] text-[#141416]'
-                    : 'bg-[#27272D] text-zinc-300 hover:text-white'
+                    ? 'bg-[#D8A446] text-[#1F1F20]'
+                    : 'bg-[#434347] text-zinc-300 hover:text-white'
                 }`}
               >
                 {preset.label}
@@ -226,7 +226,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
         <button
           type="submit"
           disabled={saving}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#F5A61C] hover:bg-[#E0920D] disabled:opacity-60 text-[#141416] text-sm font-extrabold transition-colors cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D8A446] hover:bg-[#C49033] disabled:opacity-60 text-[#1F1F20] text-sm font-extrabold transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>{saving ? 'جاري الحفظ...' : 'إضافة العرض للمنيو'}</span>
@@ -234,7 +234,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
       </form>
 
       {/* Active & Inactive Offers List */}
-      <div className="lg:col-span-7 bg-[#202024] border border-white/[0.08] rounded-2xl divide-y divide-white/[0.06]">
+      <div className="lg:col-span-7 bg-[#363639] border border-white/[0.08] rounded-2xl divide-y divide-white/[0.06]">
         {offers.length === 0 ? (
           <div className="p-10 text-center text-sm text-zinc-400">
             لا توجد عروض مضافة حالياً. أضف أول بوكس أو عرض من النموذج المجاور.
@@ -248,7 +248,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
                 className="p-4 sm:p-5 flex items-center justify-between gap-4"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#151518] border border-white/[0.08] shrink-0 flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#262628] border border-white/[0.08] shrink-0 flex items-center justify-center">
                     {offer.imageUrl ? (
                       <img
                         src={offer.imageUrl}
@@ -257,7 +257,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <UtensilsCrossed className="w-5 h-5 text-[#F5A61C]/60" />
+                      <UtensilsCrossed className="w-5 h-5 text-[#D8A446]/60" />
                     )}
                   </div>
 
@@ -278,7 +278,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
                       </p>
                     )}
                     <div className="flex items-baseline gap-2 mt-1 tabular-nums">
-                      <span className="text-sm font-black text-[#F5A61C]">
+                      <span className="text-sm font-black text-[#D8A446]">
                         {offer.offerPrice} ج.م
                       </span>
                       <span className="text-xs text-zinc-500 line-through">
