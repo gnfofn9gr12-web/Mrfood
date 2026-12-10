@@ -494,6 +494,7 @@ export function validateSettingsInput(settings: RestaurantSettings): {
       openHour,
       closeHour,
       deliveryZones: zonesCheck.sanitized,
+      showOffersAndDiscounts: Boolean(settings.showOffersAndDiscounts),
     },
   };
 }

@@ -90,7 +90,8 @@ service cloud.firestore {
           'address', 'workingHours', 'phone', 'whatsapp',
           'facebookUrl', 'instagramUrl', 'tiktokUrl',
           'googleMapsUrl', 'heroImageUrl',
-          'openHour', 'closeHour', 'deliveryZones', 'updatedAt'
+          'openHour', 'closeHour', 'deliveryZones',
+          'showOffersAndDiscounts', 'updatedAt'
         ]) &&
         data.nameAr is string && data.nameAr.size() >= 1 && data.nameAr.size() <= 80 &&
         data.nameEn is string && data.nameEn.size() >= 1 && data.nameEn.size() <= 60 &&
@@ -109,6 +110,7 @@ service cloud.firestore {
         (!('openHour' in data) || (data.openHour is number && data.openHour >= 0 && data.openHour <= 23)) &&
         (!('closeHour' in data) || (data.closeHour is number && data.closeHour >= 0 && data.closeHour <= 23)) &&
         (!('deliveryZones' in data) || isValidDeliveryZonesList(data.deliveryZones)) &&
+        (!('showOffersAndDiscounts' in data) || data.showOffersAndDiscounts is bool) &&
         data.updatedAt == request.time;
     }
 
@@ -231,7 +233,8 @@ service cloud.firestore {
           'address', 'workingHours', 'phone', 'whatsapp',
           'facebookUrl', 'instagramUrl', 'tiktokUrl',
           'googleMapsUrl', 'heroImageUrl',
-          'openHour', 'closeHour', 'deliveryZones', 'updatedAt'
+          'openHour', 'closeHour', 'deliveryZones',
+          'showOffersAndDiscounts', 'updatedAt'
         ]);
       allow delete: if false;
     }

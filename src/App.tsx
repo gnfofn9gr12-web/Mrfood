@@ -433,6 +433,9 @@ function AppContent() {
   const { itemCount, subtotal } = calculateCartTotals(cart);
   const availableItemsCount = items.filter((i) => i.isAvailable).length;
   const activeCategoriesCount = categories.filter((c) => c.isActive).length;
+  const showOffersAndDiscounts = Boolean(settings.showOffersAndDiscounts);
+  const hasVisibleOffers =
+    showOffersAndDiscounts && offers.some((o) => o.isActive);
   const heroDish =
     items.find((i) => i.id === 'shawarma-arabi-chicken') ||
     items.find((i) => i.isAvailable && i.isFeatured) ||
@@ -444,6 +447,7 @@ function AppContent() {
         settings={settings}
         activeView={activeView}
         cartCount={itemCount}
+        showOffersLink={hasVisibleOffers}
         onNavigateView={navigateToView}
         onOpenCart={() => setIsCartOpen(true)}
       />
@@ -458,13 +462,16 @@ function AppContent() {
               heroDishName={heroDish?.nameAr || 'وجبة شاورما عربي فراخ'}
               heroDishPrice={heroDish?.variants?.[0]?.price ?? 130}
             />
-            <DailyOffersSection
-              offers={offers}
-              onAddOfferToCart={handleAddToCart}
-            />
+            {showOffersAndDiscounts && (
+              <DailyOffersSection
+                offers={offers}
+                onAddOfferToCart={handleAddToCart}
+              />
+            )}
             <FeaturedSection
               items={items}
               categories={categories}
+              showDiscounts={showOffersAndDiscounts}
               onAddToCart={handleAddToCart}
               onCustomizeItem={(item, variantIndex) =>
                 setCustomizingTarget({ item, variantIndex })
@@ -474,6 +481,7 @@ function AppContent() {
               categories={categories}
               items={items}
               cart={cart}
+              showDiscounts={showOffersAndDiscounts}
               onAddToCart={handleAddToCart}
               onCustomizeItem={(item, variantIndex) =>
                 setCustomizingTarget({ item, variantIndex })

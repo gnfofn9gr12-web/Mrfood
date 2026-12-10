@@ -8,6 +8,7 @@ interface HeaderProps {
   settings: RestaurantSettings;
   activeView: AppView;
   cartCount: number;
+  showOffersLink?: boolean;
   onNavigateView: (view: AppView) => void;
   onOpenCart: () => void;
 }
@@ -16,6 +17,7 @@ export const Header: React.FC<HeaderProps> = ({
   settings,
   activeView,
   cartCount,
+  showOffersLink = false,
   onNavigateView,
   onOpenCart,
 }) => {
@@ -55,13 +57,15 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="التنقل الرئيسي"
           className="hidden md:flex items-center gap-7 text-sm font-semibold text-zinc-300"
         >
-          <button
-            type="button"
-            onClick={() => scrollToSection('daily-offers')}
-            className="hover:text-[#D8A446] transition-colors whitespace-nowrap shrink-0 py-1 cursor-pointer"
-          >
-            عروض اليوم
-          </button>
+          {showOffersLink && (
+            <button
+              type="button"
+              onClick={() => scrollToSection('daily-offers')}
+              className="hover:text-[#D8A446] transition-colors whitespace-nowrap shrink-0 py-1 cursor-pointer"
+            >
+              عروض اليوم
+            </button>
+          )}
           <button
             type="button"
             onClick={() => scrollToSection('featured')}

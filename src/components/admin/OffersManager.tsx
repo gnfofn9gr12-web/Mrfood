@@ -10,12 +10,16 @@ import type { DailyOffer } from '../../types/menu';
 
 interface OffersManagerProps {
   offers: DailyOffer[];
+  showOffersAndDiscounts: boolean;
+  onToggleOffersVisibility: (enabled: boolean) => Promise<void>;
   onSaveOffer: (offer: DailyOffer) => Promise<void>;
   onDeleteOffer: (offerId: string) => Promise<void>;
 }
 
 export const OffersManager: React.FC<OffersManagerProps> = ({
   offers,
+  showOffersAndDiscounts,
+  onToggleOffersVisibility,
   onSaveOffer,
   onDeleteOffer,
 }) => {
@@ -27,6 +31,24 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
   const [imageUrl, setImageUrl] = useState(PRESET_DISH_IMAGES[0]?.url ?? '');
   const [errors, setErrors] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
+  const [togglingVisibility, setTogglingVisibility] = useState(false);
+  const [toggleError, setToggleError] = useState<string | null>(null);
+
+  const handleToggleVisibility = async () => {
+    setToggleError(null);
+    setTogglingVisibility(true);
+    try {
+      await onToggleOffersVisibility(!showOffersAndDiscounts);
+    } catch (err) {
+      setToggleError(
+        err instanceof Error
+          ? err.message
+          : 'تعذر تحديث حالة إظهار العروض والخصومات. يرجى المحاولة مرة أخرى.'
+      );
+    } finally {
+      setTogglingVisibility(false);
+    }
+  };
 
   const previewDiscount = calculateDiscountPercent(
     Number(originalPrice),
@@ -85,7 +107,77 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div className="space-y-6">
+      {/* Master Visibility Control Banner for Offers, Discounts & Combos */}
+      <div
+        className={`rounded-2xl border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+          showOffersAndDiscounts
+            ? 'bg-[#363639] border-[#D8A446]/40'
+            : 'bg-[#363639] border-white/[0.10]'
+        }`}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div
+            className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+              showOffersAndDiscounts
+                ? 'bg-[#D8A446]/15 text-[#D8A446]'
+                : 'bg-[#262628] text-zinc-400'
+            }`}
+          >
+            {showOffersAndDiscounts ? (
+              <Eye className="w-5 h-5" />
+            ) : (
+              <EyeOff className="w-5 h-5" />
+            )}
+          </div>
+          <div className="space-y-1 min-w-0">
+            <h3 className="text-base sm:text-lg font-black text-white">
+              {showOffersAndDiscounts
+                ? 'العروض والخصومات والكومبو ظاهرة حالياً للعملاء'
+                : 'العروض والخصومات والكومبو مخفية حالياً عن العملاء'}
+            </h3>
+            <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              {showOffersAndDiscounts
+                ? 'قسم «عروض اليوم والـ Combo» ونسب الخصومات على الأصناف يظهران في واجهة المنيو للزوار. يمكنك إخفاؤها جميعاً في أي وقت دون حذف أي عرض.'
+                : 'تم إخفاء قسم «عروض اليوم والـ Combo» ورابط العروض وجميع نسب الخصومات عن العملاء. تبقى جميع عروضك محفوظة بالأسفل ويمكنك تفعيلها وإرجاعها للمنيو في أي وقت بضغطة واحدة.'}
+            </p>
+            {toggleError && (
+              <p role="alert" className="text-xs font-semibold text-red-300 pt-1">
+                {toggleError}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleVisibility}
+          disabled={togglingVisibility}
+          className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-extrabold transition-colors whitespace-nowrap shrink-0 disabled:opacity-60 cursor-pointer ${
+            showOffersAndDiscounts
+              ? 'bg-[#262628] hover:bg-[#1F1F20] border border-white/15 text-zinc-200'
+              : 'bg-[#D8A446] hover:bg-[#C49033] text-[#1F1F20]'
+          }`}
+        >
+          {showOffersAndDiscounts ? (
+            <>
+              <EyeOff className="w-4 h-4 shrink-0" />
+              <span>
+                {togglingVisibility ? 'جاري التحديث...' : 'إخفاء العروض والخصومات عن العملاء'}
+              </span>
+            </>
+          ) : (
+            <>
+              <Eye className="w-4 h-4 shrink-0" />
+              <span>
+                {togglingVisibility ? 'جاري التحديث...' : 'إظهار وتفعيل العروض والخصومات'}
+              </span>
+            </>
+          )}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Add Offer Form */}
       <form
         onSubmit={handleCreateOffer}
@@ -327,6 +419,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
             );
           })
         )}
+      </div>
       </div>
     </div>
   );

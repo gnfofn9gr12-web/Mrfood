@@ -47,6 +47,8 @@ function normalizeLoadedSettings(raw: Partial<RestaurantSettings>): RestaurantSe
       Array.isArray(raw.deliveryZones) && raw.deliveryZones.length > 0
         ? raw.deliveryZones
         : DEFAULT_DELIVERY_ZONES,
+    showOffersAndDiscounts:
+      typeof raw.showOffersAndDiscounts === 'boolean' ? raw.showOffersAndDiscounts : false,
   };
 }
 
@@ -85,6 +87,7 @@ function serializeSettingsPayload(settings: RestaurantSettings) {
       fee: Number(z.fee),
       estimatedMinutes: Number(z.estimatedMinutes ?? 30),
     })),
+    showOffersAndDiscounts: Boolean(settings.showOffersAndDiscounts),
   };
 }
 

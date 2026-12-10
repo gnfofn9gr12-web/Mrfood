@@ -69,6 +69,7 @@ export interface RestaurantSettings {
   openHour?: number;
   closeHour?: number;
   deliveryZones?: DeliveryZone[];
+  showOffersAndDiscounts?: boolean;
 }
 
 export interface CartItem {

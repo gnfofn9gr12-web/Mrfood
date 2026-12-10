@@ -387,7 +387,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           }`}
         >
           <Flame className="w-4 h-4" />
-          <span>العروض والكومبو ({offers.length})</span>
+          <span>
+            العروض والكومبو ({settings.showOffersAndDiscounts ? offers.length : 'مخفي'})
+          </span>
         </button>
 
         <button
@@ -785,6 +787,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {activeTab === 'offers' && (
         <OffersManager
           offers={offers}
+          showOffersAndDiscounts={Boolean(settings.showOffersAndDiscounts)}
+          onToggleOffersVisibility={(enabled) =>
+            onSaveSettings({ ...settings, showOffersAndDiscounts: enabled })
+          }
           onSaveOffer={onSaveOffer}
           onDeleteOffer={onDeleteOffer}
         />

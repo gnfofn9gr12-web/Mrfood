@@ -91,6 +91,10 @@
           "maxLength": 300,
           "description": "Optional hero showcase image URL or bundled asset path"
         },
+        "showOffersAndDiscounts": {
+          "type": "boolean",
+          "description": "Admin-controlled toggle to show or hide daily offers, combos, and item discounts on the storefront (defaults to false)"
+        },
         "updatedAt": {
           "type": "string",
           "format": "date-time",

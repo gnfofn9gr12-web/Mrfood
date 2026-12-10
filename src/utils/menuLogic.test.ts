@@ -445,3 +445,19 @@ test('parseSavedCart and parseSavedCustomerPrefs safely hydrate valid entries an
   assert.equal(parsedPrefs.customerName, 'محمد');
   assert.equal(parseSavedCustomerPrefs('invalid').fulfillmentType, 'delivery');
 });
+
+test('showOffersAndDiscounts defaults to false and is preserved accurately by validateSettingsInput', () => {
+  assert.equal(INITIAL_SETTINGS.showOffersAndDiscounts, false);
+
+  const disabled = validateSettingsInput({ ...INITIAL_SETTINGS });
+  assert.equal(disabled.valid, true);
+  assert.equal(disabled.sanitized.showOffersAndDiscounts, false);
+
+  const enabled = validateSettingsInput({
+    ...INITIAL_SETTINGS,
+    showOffersAndDiscounts: true,
+  });
+  assert.equal(enabled.valid, true);
+  assert.equal(enabled.sanitized.showOffersAndDiscounts, true);
+});
+

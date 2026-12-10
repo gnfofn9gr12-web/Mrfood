@@ -18,6 +18,7 @@ interface MenuCatalogProps {
   categories: MenuCategory[];
   items: MenuItem[];
   cart: CartItem[];
+  showDiscounts?: boolean;
   onAddToCart: (item: MenuItem, variantLabel: string, unitPrice: number) => void;
   onCustomizeItem: (item: MenuItem, variantIndex: number) => void;
   onUpdateCartQty: (key: string, delta: number) => void;
@@ -26,6 +27,7 @@ interface MenuCatalogProps {
 interface MenuItemCardProps {
   item: MenuItem;
   cart: CartItem[];
+  showDiscounts?: boolean;
   onAddToCart: (item: MenuItem, variantLabel: string, unitPrice: number) => void;
   onCustomizeItem: (item: MenuItem, variantIndex: number) => void;
   onUpdateCartQty: (key: string, delta: number) => void;
@@ -34,6 +36,7 @@ interface MenuItemCardProps {
 const MenuItemCard: React.FC<MenuItemCardProps> = ({
   item,
   cart,
+  showDiscounts = false,
   onAddToCart,
   onCustomizeItem,
   onUpdateCartQty,
@@ -44,10 +47,9 @@ const MenuItemCard: React.FC<MenuItemCardProps> = ({
   const activeVariant = item.variants[safeIdx] || { label: 'عادي', price: 0 };
   const cartKey = buildCartItemKey(item.id, activeVariant.label);
   const cartEntry = cart.find((c) => c.key === cartKey);
-  const discountPct = calculateDiscountPercent(
-    activeVariant.originalPrice,
-    activeVariant.price
-  );
+  const discountPct = showDiscounts
+    ? calculateDiscountPercent(activeVariant.originalPrice, activeVariant.price)
+    : null;
   const canCustomize = item.categoryId !== 'addons' && item.categoryId !== 'drinks';
 
   return (
@@ -200,6 +202,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
   categories,
   items,
   cart,
+  showDiscounts = false,
   onAddToCart,
   onCustomizeItem,
   onUpdateCartQty,
@@ -363,6 +366,7 @@ export const MenuCatalog: React.FC<MenuCatalogProps> = ({
                       key={item.id}
                       item={item}
                       cart={cart}
+                      showDiscounts={showDiscounts}
                       onAddToCart={onAddToCart}
                       onCustomizeItem={onCustomizeItem}
                       onUpdateCartQty={onUpdateCartQty}

@@ -31,6 +31,7 @@ export const SocialSettingsForm: React.FC<SocialSettingsFormProps> = ({
       settings.deliveryZones && settings.deliveryZones.length > 0
         ? settings.deliveryZones
         : DEFAULT_DELIVERY_ZONES,
+    showOffersAndDiscounts: Boolean(settings.showOffersAndDiscounts),
   }));
   const [isDirty, setIsDirty] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
@@ -50,6 +51,7 @@ export const SocialSettingsForm: React.FC<SocialSettingsFormProps> = ({
           settings.deliveryZones && settings.deliveryZones.length > 0
             ? settings.deliveryZones
             : DEFAULT_DELIVERY_ZONES,
+        showOffersAndDiscounts: Boolean(settings.showOffersAndDiscounts),
       });
     }
   }, [settings, isDirty]);

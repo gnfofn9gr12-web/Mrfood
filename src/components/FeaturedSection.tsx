@@ -7,6 +7,7 @@ import type { MenuCategory, MenuItem } from '../types/menu';
 interface FeaturedSectionProps {
   items: MenuItem[];
   categories: MenuCategory[];
+  showDiscounts?: boolean;
   onAddToCart: (item: MenuItem, variantLabel: string, unitPrice: number) => void;
   onCustomizeItem: (item: MenuItem, variantIndex: number) => void;
 }
@@ -14,6 +15,7 @@ interface FeaturedSectionProps {
 export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
   items,
   categories,
+  showDiscounts = false,
   onAddToCart,
   onCustomizeItem,
 }) => {
@@ -54,10 +56,12 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
             const defaultVariant = item.variants[0];
             const minPrice = Math.min(...item.variants.map((v) => v.price));
             const hasMultiple = item.variants.length > 1;
-            const discountPct = calculateDiscountPercent(
-              defaultVariant?.originalPrice,
-              defaultVariant?.price
-            );
+            const discountPct = showDiscounts
+              ? calculateDiscountPercent(
+                  defaultVariant?.originalPrice,
+                  defaultVariant?.price
+                )
+              : null;
 
             return (
               <article

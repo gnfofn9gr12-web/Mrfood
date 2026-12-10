@@ -175,6 +175,7 @@ export const INITIAL_SETTINGS: RestaurantSettings = {
   openHour: 12,
   closeHour: 2,
   deliveryZones: DEFAULT_DELIVERY_ZONES,
+  showOffersAndDiscounts: false,
 };
 
 export const INITIAL_CATEGORIES: MenuCategory[] = [
